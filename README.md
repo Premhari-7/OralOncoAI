@@ -1,18 +1,50 @@
 <p align="center">
-  <img src="frontend/src/assets/LOGO.png" alt="OralOncoAI Logo" width="120" />
+  <a href="https://github.com/Premhari-7/OralOncoAI">
+    <kbd>
+      <img src="frontend/src/assets/LOGO.png" alt="OralOncoAI Logo" width="168" />
+    </kbd>
+  </a>
 </p>
 
 <h1 align="center">OralOncoAI</h1>
+
+<p align="center">
+  <a href="https://github.com/Premhari-7/OralOncoAI">
+    <img src="https://readme-typing-svg.demolab.com?font=Inter&weight=500&size=17&duration=3200&pause=1100&color=71717A&center=true&vCenter=true&width=760&lines=Two-Stage+Oral+Cancer+Screening+%26+Biopsy+Confirmation;EfficientNetV2-S+(Stage+1)+%7C+DenseNet-201+(Stage+2);Grad-CAM%2B%2B+Explainability+%26+OOD+Feature+Gatekeeper;7-Factor+Independent+Epidemiological+Risk+Engine" alt="OralOncoAI pipeline animation" />
+  </a>
+</p>
 
 <p align="center">
   Two-stage oral cancer clinical photo screening and histopathology biopsy confirmation platform with visual explainability and an independent epidemiological risk engine.
 </p>
 
 <p align="center">
-  Created by <a href="https://prem-hari-portfolio.vercel.app/">Prem Hari S</a> | <a href="https://github.com/Premhari-7/OralOncoAI">GitHub Repository</a>
+  <a href="https://github.com/Premhari-7/OralOncoAI/releases/tag/v1.0-data-models">
+    <img src="https://img.shields.io/github/v/release/Premhari-7/OralOncoAI?style=flat-square&label=Release&color=0D9488&labelColor=18181B&logo=github&logoColor=F4F4F5" alt="Latest Release" />
+  </a>
+  <img src="https://img.shields.io/badge/Stage%201-EfficientNetV2--S-0284C7?style=flat-square&labelColor=18181B&logo=pytorch&logoColor=F4F4F5" alt="Stage 1 EfficientNetV2-S" />
+  <img src="https://img.shields.io/badge/Stage%202-DenseNet--201-0D9488?style=flat-square&labelColor=18181B&logo=pytorch&logoColor=F4F4F5" alt="Stage 2 DenseNet-201" />
+  <img src="https://img.shields.io/badge/Frontend-React%20%2B%20Vite-27272A?style=flat-square&labelColor=18181B&logo=react&logoColor=61DAFB" alt="React + Vite" />
+  <img src="https://img.shields.io/badge/Backend-FastAPI-27272A?style=flat-square&labelColor=18181B&logo=fastapi&logoColor=009688" alt="FastAPI" />
+  <img src="https://img.shields.io/badge/Database-MongoDB-27272A?style=flat-square&labelColor=18181B&logo=mongodb&logoColor=47A248" alt="MongoDB" />
+  <img src="https://img.shields.io/badge/Container-Docker%20%26%20K8s-27272A?style=flat-square&labelColor=18181B&logo=docker&logoColor=2496ED" alt="Docker & Kubernetes" />
 </p>
 
----
+<p align="center">
+  <a href="https://prem-hari-portfolio.vercel.app/">
+    <img src="https://img.shields.io/badge/Author-Prem%20Hari%20S-27272A?style=flat-square&labelColor=18181B&logo=github&logoColor=F4F4F5" alt="Author Prem Hari S" />
+  </a>
+  <a href="https://github.com/Premhari-7/OralOncoAI">
+    <img src="https://img.shields.io/badge/Source-GitHub%20Repository-27272A?style=flat-square&labelColor=18181B&logo=git&logoColor=F4F4F5" alt="GitHub Repository" />
+  </a>
+  <a href="DEPLOY_K8S.md">
+    <img src="https://img.shields.io/badge/Deployment-K8s%20Guide-27272A?style=flat-square&labelColor=18181B&logo=kubernetes&logoColor=326CE5" alt="Kubernetes Deployment Guide" />
+  </a>
+</p>
+
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=rect&color=0:09090b,50:0d9488,100:09090b&height=3" width="100%" alt="" />
+</p>
 
 ## Overview
 
@@ -24,6 +56,16 @@ OralOncoAI separates intraoral screening from microscopic biopsy confirmation in
 - **Explainability & Independent Clinical Risk Engine:** Generates `Grad-CAM++` saliency overlays and computes a separate rule-based 7-factor Epidemiological Risk Index (`age`, `gender`, `tobacco_use`, `betel_quid`, `smoking`, `alcohol`, `lesion_duration_months`) outside PyTorch weights to avoid synthetic metadata leakage.
 - **API & Persistence:** FastAPI (`backend/main.py`) exposes `/health`, `/api/health`, `/api/predict`, `/api/records`, `/api/patients/registry-info`, `/api/patient/{patient_id}`, and `/api/benchmarks`, storing records in MongoDB with automatic fallback to local JSON persistence.
 
+### Technology Stack
+
+| Layer | Technologies |
+| :--- | :--- |
+| **Deep Learning** | ![PyTorch](https://img.shields.io/badge/PyTorch-18181B?style=flat-square&logo=pytorch&logoColor=EE4C2C) `EfficientNetV2-S`, `DenseNet-201`, `Grad-CAM++`, Cosine OOD Guard |
+| **Backend API** | ![FastAPI](https://img.shields.io/badge/FastAPI-18181B?style=flat-square&logo=fastapi&logoColor=009688) ![Python](https://img.shields.io/badge/Python-18181B?style=flat-square&logo=python&logoColor=3776AB) Uvicorn, REST Inference & Registry Endpoints |
+| **Frontend UI** | ![React](https://img.shields.io/badge/React-18181B?style=flat-square&logo=react&logoColor=61DAFB) ![Vite](https://img.shields.io/badge/Vite-18181B?style=flat-square&logo=vite&logoColor=646CFF) Recharts, `lucide-react`, `@hugeicons/react`, WebGL2 React Bits |
+| **Persistence** | ![MongoDB](https://img.shields.io/badge/MongoDB-18181B?style=flat-square&logo=mongodb&logoColor=47A248) Automatic fallback to local JSON (`local_history.json`) |
+| **Infrastructure** | ![Docker](https://img.shields.io/badge/Docker-18181B?style=flat-square&logo=docker&logoColor=2496ED) ![Kubernetes](https://img.shields.io/badge/Kubernetes-18181B?style=flat-square&logo=kubernetes&logoColor=326CE5) ![Nginx](https://img.shields.io/badge/Nginx-18181B?style=flat-square&logo=nginx&logoColor=009639) CPU/CUDA Multi-Stage Builds, HPA, Ingress |
+
 ## Architecture & UI Notes
 
 - **Theme & Typography:** Neutral charcoal/black Dark Theme paired with crisp Light Mode (`Inter` for UI/metrics and `Cormorant Garamond` for display headings), toggled via a smooth slider control while locking A4 clinical referral printouts (`@media print`) to high-contrast dark ink on white paper.
@@ -32,11 +74,76 @@ OralOncoAI separates intraoral screening from microscopic biopsy confirmation in
 
 ## Model Weights & Datasets
 
-Large training datasets and binary model weights are intentionally excluded via `.gitignore` (`dataset/`, `raw_biopsy_data/`, `raw_mouth_data/`, `*.pth`, `*.pt`, and related formats) to keep the repository lightweight. Before running live ML inference locally or in a cluster, place your external or locally trained weights at the default paths below:
+<p>
+  <a href="https://github.com/Premhari-7/OralOncoAI/releases/tag/v1.0-data-models">
+    <img src="https://img.shields.io/badge/GitHub%20Release-v1.0--data--models-0D9488?style=flat-square&labelColor=18181B&logo=github&logoColor=F4F4F5" alt="GitHub Release v1.0-data-models" />
+  </a>
+</p>
 
-- **Stage 1 Clinical Checkpoint (Local / External):** `ml_engine/models/stage1_mouth_best.pth` ([Host on GitHub Releases / Google Drive](https://github.com/Premhari-7/OralOncoAI/releases))
-- **Stage 2 Biopsy Checkpoint (Local / External):** `ml_engine/models/stage2_biopsy_best.pth` ([Host on GitHub Releases / Google Drive](https://github.com/Premhari-7/OralOncoAI/releases))
-- **OOD Centroids (Local / External):** `backend/config/ood_centroids.pt` (generated by OOD calibration/audit scripts in `ml_engine/` or distributed alongside checkpoints)
+Large training datasets and binary model weights are intentionally excluded via `.gitignore` (`dataset/`, `raw_biopsy_data/`, `raw_mouth_data/`, `*.pth`, `*.pt`, and related formats) to keep the repository lightweight. All trained production checkpoints and segmented datasets are hosted under [Releases (`v1.0-data-models`)](https://github.com/Premhari-7/OralOncoAI/releases/tag/v1.0-data-models).
+
+### Release Assets (`v1.0-data-models`)
+
+| Asset | Size | Purpose | Target Path After Placement | Download |
+| :--- | :---: | :--- | :--- | :---: |
+| `stage1_mouth_best.pth` | 155.72 MB | Stage 1 model weights (required for inference) | `ml_engine/models/stage1_mouth_best.pth` | [![PTH](https://img.shields.io/badge/Download-PTH-0D9488?style=flat-square&labelColor=18181B&logo=pytorch&logoColor=F4F4F5)](https://github.com/Premhari-7/OralOncoAI/releases/download/v1.0-data-models/stage1_mouth_best.pth) |
+| `stage2_biopsy_best.pth` | 211.17 MB | Stage 2 model weights (required for inference) | `ml_engine/models/stage2_biopsy_best.pth` | [![PTH](https://img.shields.io/badge/Download-PTH-0D9488?style=flat-square&labelColor=18181B&logo=pytorch&logoColor=F4F4F5)](https://github.com/Premhari-7/OralOncoAI/releases/download/v1.0-data-models/stage2_biopsy_best.pth) |
+| `stage1_clinical.zip` | 169.99 MB | Stage 1 clinical intraoral dataset | Extract into `dataset/` | [![ZIP](https://img.shields.io/badge/Download-ZIP-27272A?style=flat-square&labelColor=18181B&logo=github&logoColor=F4F4F5)](https://github.com/Premhari-7/OralOncoAI/releases/download/v1.0-data-models/stage1_clinical.zip) |
+| `stage2_metadata.csv` | 0.48 MB | Stage 2 biopsy metadata | `dataset/stage2_biopsy/metadata.csv` | [![CSV](https://img.shields.io/badge/Download-CSV-27272A?style=flat-square&labelColor=18181B&logo=files&logoColor=F4F4F5)](https://github.com/Premhari-7/OralOncoAI/releases/download/v1.0-data-models/stage2_metadata.csv) |
+| `stage2_test.zip` | 306.40 MB | Stage 2 biopsy test split | Extract into `dataset/stage2_biopsy/` | [![ZIP](https://img.shields.io/badge/Download-ZIP-27272A?style=flat-square&labelColor=18181B&logo=github&logoColor=F4F4F5)](https://github.com/Premhari-7/OralOncoAI/releases/download/v1.0-data-models/stage2_test.zip) |
+| `stage2_val.zip` | 284.37 MB | Stage 2 biopsy validation split | Extract into `dataset/stage2_biopsy/` | [![ZIP](https://img.shields.io/badge/Download-ZIP-27272A?style=flat-square&labelColor=18181B&logo=github&logoColor=F4F4F5)](https://github.com/Premhari-7/OralOncoAI/releases/download/v1.0-data-models/stage2_val.zip) |
+| `stage2_train_cancerous.zip` | 1822.79 MB | Stage 2 biopsy train (`cancerous`) | Extract into `dataset/stage2_biopsy/train/` | [![ZIP](https://img.shields.io/badge/Download-ZIP-27272A?style=flat-square&labelColor=18181B&logo=github&logoColor=F4F4F5)](https://github.com/Premhari-7/OralOncoAI/releases/download/v1.0-data-models/stage2_train_cancerous.zip) |
+| `stage2_train_non_cancerous.zip` | 590.29 MB | Stage 2 biopsy train (`non_cancerous`) | Extract into `dataset/stage2_biopsy/train/` | [![ZIP](https://img.shields.io/badge/Download-ZIP-27272A?style=flat-square&labelColor=18181B&logo=github&logoColor=F4F4F5)](https://github.com/Premhari-7/OralOncoAI/releases/download/v1.0-data-models/stage2_train_non_cancerous.zip) |
+
+- **OOD Centroids (Local / External):** `backend/config/ood_centroids.pt` is not bundled in `v1.0-data-models`; generate it using the OOD calibration/audit scripts in `ml_engine/` or distribute it alongside checkpoints.
+- To run the app UI and live inference on another machine without retraining, downloading only the two `.pth` checkpoint files is enough.
+
+### Setup & Placement Instructions (After `git clone`)
+
+Because `dataset/` and `ml_engine/models/` are excluded by `.gitignore`, they do not appear in the cloned repo until you create the base folders locally inside the repository root:
+
+```powershell
+# Windows PowerShell
+New-Item -ItemType Directory -Force -Path "ml_engine/models", "dataset", "dataset/stage2_biopsy/train" | Out-Null
+```
+
+```bash
+# Linux / macOS
+mkdir -p ml_engine/models dataset dataset/stage2_biopsy/train
+```
+
+1. **Place the Model Weights** (required for running predictions):
+   - Copy `stage1_mouth_best.pth` to `ml_engine/models/stage1_mouth_best.pth`
+   - Copy `stage2_biopsy_best.pth` to `ml_engine/models/stage2_biopsy_best.pth`
+2. **Place the Stage 1 Clinical Dataset:**
+   - Extract `stage1_clinical.zip` into `dataset/` (creates `dataset/stage1_clinical/`).
+3. **Place the Stage 2 Biopsy Dataset:**
+   - Rename/move `stage2_metadata.csv` to `dataset/stage2_biopsy/metadata.csv`
+   - Extract `stage2_test.zip` into `dataset/stage2_biopsy/` (creates `test/`)
+   - Extract `stage2_val.zip` into `dataset/stage2_biopsy/` (creates `val/`)
+   - Extract `stage2_train_cancerous.zip` into `dataset/stage2_biopsy/train/` (creates `cancerous/`)
+   - Extract `stage2_train_non_cancerous.zip` into `dataset/stage2_biopsy/train/` (creates `non_cancerous/`)
+
+> **Windows Extraction Tip:** When using Windows **Extract All**, remove the extra zip-name folder appended at the end of the destination path so you do not end up with double-nested folders such as `dataset/stage1_clinical/stage1_clinical/` or `dataset/stage2_biopsy/test/test/`.
+
+### Expected Final Folder Structure
+
+```text
+OralOncoAI/
+├── ml_engine/
+│   └── models/
+│       ├── stage1_mouth_best.pth
+│       └── stage2_biopsy_best.pth
+└── dataset/
+    ├── stage1_clinical/
+    └── stage2_biopsy/
+        ├── metadata.csv
+        ├── test/
+        ├── val/
+        └── train/
+            ├── cancerous/
+            └── non_cancerous/
+```
 
 Custom locations can be configured with `MODELS_DIR`, `STAGE1_MODEL_PATH`, `STAGE2_MODEL_PATH`, `OOD_CENTROIDS_PATH`, and `RESULTS_DIR` as documented in `.env.example`. Precomputed local evaluation JSON snapshots remain in `ml_engine/results/`.
 
@@ -52,7 +159,7 @@ Adjust `.env` as needed (for standalone Vite dev against port `8000`, Vite proxi
 
 ### Backend (FastAPI + PyTorch)
 
-Run from the repository root (`D:\Major_Project\Oral_cancer_prediction`):
+Run from the repository root (`OralOncoAI/` or `D:\Major_Project\Oral_cancer_prediction`):
 
 ```bash
 python -m venv .venv
@@ -92,3 +199,7 @@ Container and cluster definitions are organized into separate directories at the
 **Author:** [Prem Hari S](https://prem-hari-portfolio.vercel.app/)
 
 **Disclaimer:** OralOncoAI is an academic research and clinical decision-support prototype. Visual predictions, OOD scores, and epidemiological risk points are assistive indicators only and must not replace clinical examination, histopathological biopsy confirmation by a qualified pathologist, or certified diagnostic medical devices.
+
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:09090b,50:18181b,100:0d9488&height=96&section=footer&animation=fadeIn" width="100%" alt="" />
+</p>
