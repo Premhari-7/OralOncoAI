@@ -1,0 +1,118 @@
+.liquid-drag {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.liquid-drag--banner {
+  border-radius: 20px;
+  border-width: 1px;
+  border-style: solid;
+  min-height: 112px;
+  cursor: default;
+  transition: border-color 280ms ease;
+}
+
+.liquid-drag:focus-visible {
+  outline: 2px solid #0d9488;
+  outline-offset: 2px;
+}
+
+.liquid-drag__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.liquid-drag__banner-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.liquid-drag__hint {
+  position: absolute;
+  right: 16px;
+  bottom: 9px;
+  font-family: var(--font-ui, sans-serif);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: rgba(15, 23, 42, 0.48);
+  pointer-events: none;
+}
+
+.liquid-drag[data-theme='dark'] .liquid-drag__hint {
+  color: rgba(226, 232, 240, 0.52);
+}
+
+.liquid-drag__status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.liquid-drag__arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.92);
+  color: #0f172a;
+  border-radius: 50%;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.10);
+  cursor: pointer;
+  padding: 0;
+  transition: transform 160ms ease, opacity 160ms ease, background-color 160ms ease;
+  z-index: 4;
+}
+
+.liquid-drag[data-theme='dark'] .liquid-drag__arrow {
+  background: rgba(15, 23, 42, 0.88);
+  color: #f8fafc;
+  border-color: rgba(148, 163, 184, 0.34);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.42);
+}
+
+.liquid-drag__arrow:enabled:hover {
+  transform: translateY(-50%) scale(1.06);
+}
+
+.liquid-drag__arrow:enabled:active {
+  transform: translateY(-50%) scale(0.95);
+}
+
+.liquid-drag__arrow:disabled {
+  opacity: 0.30;
+  cursor: default;
+}
+
+.liquid-drag__prev {
+  left: 16px;
+}
+
+.liquid-drag__next {
+  right: 16px;
+}
+
+@media print {
+  .liquid-drag__canvas,
+  .liquid-drag__arrow,
+  .liquid-drag__hint {
+    display: none !important;
+  }
+}

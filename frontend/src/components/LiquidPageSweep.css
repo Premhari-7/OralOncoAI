@@ -1,0 +1,29 @@
+.liquid-page-sweep {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 30;
+  visibility: hidden;
+}
+
+.liquid-page-sweep[data-sweeping] {
+  visibility: visible;
+}
+
+.liquid-page-sweep:not([data-sweeping]) {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .liquid-page-sweep {
+    display: none !important;
+  }
+}
+
+@media print {
+  .liquid-page-sweep {
+    display: none !important;
+  }
+}

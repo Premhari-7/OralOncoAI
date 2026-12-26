@@ -1,0 +1,166 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@page {
+  size: A4 portrait;
+  margin: 8mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    height: auto !important;
+    overflow: visible !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  body.printing-single-report > *:not(.report-print-portal),
+  body.printing-single-report #root {
+    display: none !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .report-print-portal,
+  .print-only-container {
+    position: static !important;
+    inset: auto !important;
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+  }
+
+  #printable-patient-report,
+  .print-only-card {
+    position: static !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-shadow: none !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 10px !important;
+    max-height: none !important;
+    height: auto !important;
+    overflow: visible !important;
+    transform: none !important;
+    contain: none !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  #printable-patient-report .print-sticky-header {
+    position: static !important;
+    padding: 6px 12px !important;
+  }
+
+  #printable-patient-report .print-report-body {
+    padding: 6px 10px !important;
+    gap: 8px !important;
+    margin: 0 !important;
+  }
+
+  #printable-patient-report .print-report-body > * {
+    margin-top: 0 !important;
+    margin-bottom: 8px !important;
+  }
+
+  #printable-patient-report .print-report-body > *:last-child {
+    margin-bottom: 0 !important;
+  }
+
+  #printable-patient-report .print-header-block {
+    padding: 4px 2px 6px 2px !important;
+    margin-bottom: 8px !important;
+  }
+
+  #printable-patient-report .print-stage-block,
+  #printable-patient-report .print-not-taken-card {
+    padding: 6px !important;
+    margin-bottom: 8px !important;
+  }
+
+  #printable-patient-report .print-images-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    margin-top: 6px !important;
+  }
+
+  #printable-patient-report .print-image-card {
+    padding: 6px !important;
+  }
+
+  #printable-patient-report .print-image-frame {
+    height: 135px !important;
+    max-height: 135px !important;
+    width: auto !important;
+    max-width: 100% !important;
+    aspect-ratio: auto !important;
+    background: #ffffff !important;
+  }
+
+  #printable-patient-report .print-specimen-img {
+    height: 135px !important;
+    max-height: 135px !important;
+    width: auto !important;
+    max-width: 100% !important;
+    object-fit: contain !important;
+    margin: 0 auto !important;
+    transform: none !important;
+    will-change: auto !important;
+  }
+
+  #printable-patient-report .print-image-caption {
+    padding: 3px 6px !important;
+    font-size: 10px !important;
+  }
+
+  #printable-patient-report .print-section3-block > * {
+    margin-top: 0 !important;
+    margin-bottom: 6px !important;
+  }
+
+  #printable-patient-report .print-section3-block > *:last-child {
+    margin-bottom: 0 !important;
+  }
+
+  #printable-patient-report .print-epi-summary {
+    padding: 6px 10px !important;
+  }
+
+  #printable-patient-report .print-factor-header {
+    padding: 3px 8px !important;
+    font-size: 10px !important;
+  }
+
+  #printable-patient-report .print-factor-table th,
+  #printable-patient-report .print-factor-table td {
+    padding: 2.5px 8px !important;
+    font-size: 10.5px !important;
+    line-height: 1.2 !important;
+  }
+
+  #printable-patient-report .print-triage-box {
+    padding: 6px 10px !important;
+    font-size: 10.5px !important;
+    line-height: 1.25 !important;
+  }
+
+  #printable-patient-report .print-triage-box .text-xs {
+    font-size: 10.5px !important;
+    line-height: 1.25 !important;
+  }
+
+  #printable-patient-report .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

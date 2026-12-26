@@ -1,0 +1,218 @@
+.swipe-toast {
+  --st-bg: #1c1c1e;
+  --st-ink: #f8fafc;
+  --st-fuse: #f5a524;
+  --st-w: 380px;
+  --st-radius: 12px;
+  --st-slide: 400ms;
+  --st-gap: 10px;
+  width: min(var(--st-w), calc(100vw - 24px));
+  font-family: var(--font-ui, inherit);
+  pointer-events: none;
+}
+
+.swipe-toast[data-inline='false'] {
+  position: fixed;
+  left: 10px;
+  right: 10px;
+  bottom: 14px;
+  z-index: 60;
+  width: auto;
+  max-width: min(var(--st-w), calc(100vw - 20px));
+  margin-left: auto;
+}
+
+@media (min-width: 640px) {
+  .swipe-toast[data-inline='false'] {
+    left: auto;
+    right: 20px;
+    bottom: 20px;
+    width: min(var(--st-w), calc(100vw - 24px));
+  }
+}
+
+.swipe-toast[data-inline='true'] {
+  position: relative;
+  margin-bottom: var(--st-gap);
+}
+
+.swipe-toast__gate {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 200ms cubic-bezier(0.23, 1, 0.32, 1),
+    margin-bottom 200ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.swipe-toast[data-inline='true'][data-phase='gone'] {
+  margin-bottom: 0;
+}
+
+.swipe-toast[data-phase='gone'] .swipe-toast__gate {
+  grid-template-rows: 0fr;
+}
+
+.swipe-toast__lift {
+  overflow: hidden;
+  min-height: 0;
+  padding: 4px;
+  margin: -4px;
+  transform: translateY(20px);
+  opacity: 0;
+  transition: transform var(--st-slide) cubic-bezier(0.23, 1, 0.32, 1),
+    opacity calc(var(--st-slide) * 0.7) cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.swipe-toast[data-mounted='true'][data-phase='open'] .swipe-toast__lift {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+@starting-style {
+  .swipe-toast[data-mounted='true'][data-phase='open'] .swipe-toast__lift {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+}
+
+.swipe-toast[data-phase='closing'] .swipe-toast__lift,
+.swipe-toast[data-phase='gone'] .swipe-toast__lift {
+  transform: translateY(16px);
+  opacity: 0;
+  transition-duration: calc(var(--st-slide) * 0.7);
+}
+
+.swipe-toast[data-instant] .swipe-toast__lift,
+.swipe-toast[data-instant] .swipe-toast__gate {
+  transition-duration: 0ms !important;
+}
+
+.swipe-toast__card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 12px 14px;
+  border-radius: var(--st-radius);
+  background: var(--st-bg);
+  color: var(--st-ink);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 12px 28px -8px rgba(15, 23, 42, 0.35);
+  pointer-events: auto;
+  touch-action: pan-x;
+  user-select: none;
+  outline: none;
+}
+
+.swipe-toast[data-dismissible='true'] .swipe-toast__card {
+  cursor: grab;
+}
+
+.swipe-toast__card[data-swiping] {
+  cursor: grabbing;
+}
+
+.swipe-toast__card:focus-visible {
+  box-shadow: 0 0 0 2px rgba(20, 184, 166, 0.65),
+    0 12px 28px -8px rgba(15, 23, 42, 0.35);
+}
+
+.swipe-toast__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.swipe-toast__body {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.swipe-toast__title {
+  font-family: var(--font-ui, inherit);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: #f8fafc;
+}
+
+.swipe-toast__desc {
+  font-family: var(--font-ui, inherit);
+  font-size: 13px;
+  line-height: 1.35;
+  color: #cbd5e1;
+}
+
+.swipe-toast__action {
+  flex-shrink: 0;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.12);
+  color: inherit;
+  padding: 5px 10px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 140ms ease;
+}
+
+.swipe-toast__action:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.swipe-toast__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  border: none;
+  background: transparent;
+  color: inherit;
+  opacity: 0.68;
+  cursor: pointer;
+  transition: opacity 140ms ease, background-color 140ms ease;
+}
+
+.swipe-toast__close:hover {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.swipe-toast__fuse {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--st-fuse);
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+.swipe-toast[data-fuse='bottom'] .swipe-toast__fuse {
+  bottom: 0;
+}
+
+.swipe-toast[data-fuse='top'] .swipe-toast__fuse {
+  top: 0;
+}
+
+.swipe-toast[data-fuse='none'] .swipe-toast__fuse {
+  display: none;
+}
+
+@media print {
+  .swipe-toast {
+    display: none !important;
+  }
+}

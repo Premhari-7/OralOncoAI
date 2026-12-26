@@ -1,0 +1,40 @@
+﻿# Dependencies & build outputs
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+backend/.venv/
+backend/venv/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Heavy datasets, caches & raw media
+dataset/
+raw_biopsy_data/
+raw_mouth_data/
+*.zip
+*.tar.gz
+*.7z
+
+# Large model weights (host on GitHub Releases, Drive, or Hugging Face)
+*.pt
+*.pth
+*.h5
+*.keras
+*.safetensors
+*.onnx
+*.ckpt
+*.pb
+
+# OS / IDE noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

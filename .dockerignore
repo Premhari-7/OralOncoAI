@@ -1,0 +1,37 @@
+# Version control & local Python/IDE environments
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+venv
+**/__pycache__
+**/*.pyc
+**/*.pyo
+.pytest_cache
+.vscode
+.idea
+
+# Frontend dependencies & build artifacts (built cleanly inside Node stage)
+frontend/node_modules
+frontend/dist
+
+# Training datasets (never baked into container images)
+raw_mouth_data
+raw_biopsy_data
+dataset
+
+# ML checkpoints & local HuggingFace/Torch hub caches (mounted via Docker volume / K8s PVC)
+ml_engine/models/*.pth
+ml_engine/models/**/*.pth
+ml_engine/models/*.pt
+ml_engine/models/**/*.pt
+ml_engine/models/experiments
+ml_engine/models/pre_improvement_archive
+ml_engine/.cache
+ml_engine/results/*.png
+
+# Deployment directories (keep only docker/nginx.conf needed during frontend Docker build)
+k8s
+docker/*
+!docker/nginx.conf

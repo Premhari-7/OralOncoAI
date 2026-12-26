@@ -1,0 +1,536 @@
+{
+  "architecture": "OralHybridNet (tf_efficientnetv2_s + swin_tiny_patch4_window7_224, Bidirectional Cross-Attention Gated Fusion)",
+  "training_paradigm": "Two independent pure image-only networks (use_clinical=False); clinical factors separated into epidemiological risk engine",
+  "stage1_clinical": {
+    "mode": "pure_image_only",
+    "use_clinical": false,
+    "train_test_overlap": 0,
+    "train_overlap_excluded": 0,
+    "dataset_splits": {
+      "train": {
+        "total": 718,
+        "cancerous": 400,
+        "non_cancerous": 318
+      },
+      "val": {
+        "total": 154,
+        "cancerous": 86,
+        "non_cancerous": 68
+      },
+      "test": {
+        "total": 155,
+        "cancerous": 86,
+        "non_cancerous": 69
+      }
+    },
+    "best_epoch": 5,
+    "validation_score": 0.9701,
+    "best_validation_metrics": {
+      "accuracy": 0.9481,
+      "precision": 0.9875,
+      "recall": 0.9186,
+      "f1_score": 0.9518,
+      "macro_f1": 0.9477,
+      "specificity": 0.9853,
+      "roc_auc": 0.9925,
+      "confusion_matrix": {
+        "tn": 67,
+        "fp": 1,
+        "fn": 7,
+        "tp": 79,
+        "matrix": [
+          [
+            67,
+            1
+          ],
+          [
+            7,
+            79
+          ]
+        ]
+      }
+    },
+    "training_seconds": 184.03,
+    "device": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "batch_size": 16,
+    "gradient_accumulation_steps": 2,
+    "num_workers": 0,
+    "amp": true,
+    "checkpoint": "ml_engine/models/stage1_mouth_best.pth",
+    "single_view_test": {
+      "accuracy": 0.9355,
+      "precision": 0.9419,
+      "recall": 0.9419,
+      "f1_score": 0.9419,
+      "macro_f1": 0.9347,
+      "specificity": 0.9275,
+      "roc_auc": 0.9842,
+      "confusion_matrix": {
+        "tn": 64,
+        "fp": 5,
+        "fn": 5,
+        "tp": 81,
+        "matrix": [
+          [
+            64,
+            5
+          ],
+          [
+            5,
+            81
+          ]
+        ]
+      },
+      "roc_curve": {
+        "fpr": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0145,
+          0.0145,
+          0.029,
+          0.029,
+          0.0435,
+          0.0435,
+          0.058,
+          0.058,
+          0.0725,
+          0.0725,
+          0.1014,
+          0.1014,
+          0.1594,
+          0.1594,
+          0.1884,
+          0.1884,
+          0.2029,
+          0.2029,
+          0.2174,
+          0.2174,
+          1.0
+        ],
+        "tpr": [
+          0.0,
+          0.0116,
+          0.3605,
+          0.3837,
+          0.5698,
+          0.593,
+          0.8023,
+          0.8023,
+          0.8256,
+          0.8256,
+          0.8488,
+          0.8488,
+          0.907,
+          0.907,
+          0.9302,
+          0.9302,
+          0.9419,
+          0.9419,
+          0.9535,
+          0.9535,
+          0.9651,
+          0.9651,
+          0.9767,
+          0.9767,
+          0.9884,
+          0.9884,
+          1.0,
+          1.0
+        ],
+        "thresholds": [
+          1.0,
+          0.9755,
+          0.9559,
+          0.955,
+          0.93,
+          0.9293,
+          0.8443,
+          0.8289,
+          0.8272,
+          0.8266,
+          0.8109,
+          0.809,
+          0.7193,
+          0.7097,
+          0.6694,
+          0.626,
+          0.5883,
+          0.3895,
+          0.3313,
+          0.2298,
+          0.2147,
+          0.1828,
+          0.1649,
+          0.1619,
+          0.1375,
+          0.131,
+          0.1246,
+          0.0201
+        ]
+      }
+    },
+    "tta_4view_test": {
+      "accuracy": 0.9355,
+      "precision": 0.9419,
+      "recall": 0.9419,
+      "f1_score": 0.9419,
+      "macro_f1": 0.9347,
+      "specificity": 0.9275,
+      "roc_auc": 0.9845,
+      "confusion_matrix": {
+        "tn": 64,
+        "fp": 5,
+        "fn": 5,
+        "tp": 81,
+        "matrix": [
+          [
+            64,
+            5
+          ],
+          [
+            5,
+            81
+          ]
+        ]
+      },
+      "roc_curve": {
+        "fpr": [
+          0.0,
+          0.0,
+          0.0,
+          0.0145,
+          0.0145,
+          0.029,
+          0.029,
+          0.0435,
+          0.0435,
+          0.058,
+          0.058,
+          0.0725,
+          0.0725,
+          0.1014,
+          0.1014,
+          0.1594,
+          0.1594,
+          0.2174,
+          0.2174,
+          0.2319,
+          0.2319,
+          1.0
+        ],
+        "tpr": [
+          0.0,
+          0.0116,
+          0.8256,
+          0.8256,
+          0.8372,
+          0.8372,
+          0.8605,
+          0.8605,
+          0.8837,
+          0.8837,
+          0.9302,
+          0.9302,
+          0.9419,
+          0.9419,
+          0.9535,
+          0.9535,
+          0.9767,
+          0.9767,
+          0.9884,
+          0.9884,
+          1.0,
+          1.0
+        ],
+        "thresholds": [
+          1.0,
+          0.9747,
+          0.8166,
+          0.8119,
+          0.8079,
+          0.8037,
+          0.7841,
+          0.7803,
+          0.7392,
+          0.7222,
+          0.6103,
+          0.56,
+          0.5587,
+          0.3197,
+          0.3103,
+          0.2436,
+          0.212,
+          0.1509,
+          0.1263,
+          0.1247,
+          0.1225,
+          0.0202
+        ]
+      },
+      "mean_multi_view_spread_percent": 2.4
+    },
+    "gradcam_verification": {
+      "source_test_image": "dataset/stage1_clinical/test/cancerous/s1_v2_168_01592b04.jpg",
+      "gradcam_image": "ml_engine/results/stage1_gradcam_sample.png",
+      "predicted_class": 1,
+      "cancer_probability": 0.9755,
+      "base64_png_chars": 115184
+    }
+  },
+  "stage2_biopsy": {
+    "mode": "pure_image_only",
+    "use_clinical": false,
+    "train_test_overlap": 0,
+    "train_overlap_excluded": 5,
+    "dataset_splits": {
+      "train": {
+        "total": 4941,
+        "cancerous": 2508,
+        "non_cancerous": 2433
+      },
+      "val": {
+        "total": 120,
+        "cancerous": 92,
+        "non_cancerous": 28
+      },
+      "test": {
+        "total": 126,
+        "cancerous": 95,
+        "non_cancerous": 31
+      }
+    },
+    "best_epoch": 6,
+    "validation_score": 0.8924,
+    "best_validation_metrics": {
+      "accuracy": 0.9,
+      "precision": 0.9167,
+      "recall": 0.9565,
+      "f1_score": 0.9362,
+      "macro_f1": 0.8527,
+      "specificity": 0.7143,
+      "roc_auc": 0.9321,
+      "confusion_matrix": {
+        "tn": 20,
+        "fp": 8,
+        "fn": 4,
+        "tp": 88,
+        "matrix": [
+          [
+            20,
+            8
+          ],
+          [
+            4,
+            88
+          ]
+        ]
+      }
+    },
+    "training_seconds": 1232.9,
+    "device": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "batch_size": 16,
+    "gradient_accumulation_steps": 2,
+    "num_workers": 0,
+    "amp": true,
+    "checkpoint": "ml_engine/models/stage2_biopsy_best.pth",
+    "single_view_test": {
+      "accuracy": 0.8968,
+      "precision": 0.9457,
+      "recall": 0.9158,
+      "f1_score": 0.9305,
+      "macro_f1": 0.8652,
+      "specificity": 0.8387,
+      "roc_auc": 0.9633,
+      "confusion_matrix": {
+        "tn": 26,
+        "fp": 5,
+        "fn": 8,
+        "tp": 87,
+        "matrix": [
+          [
+            26,
+            5
+          ],
+          [
+            8,
+            87
+          ]
+        ]
+      },
+      "roc_curve": {
+        "fpr": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0323,
+          0.0323,
+          0.0645,
+          0.0645,
+          0.0968,
+          0.0968,
+          0.129,
+          0.129,
+          0.1613,
+          0.1613,
+          0.1935,
+          0.1935,
+          0.2581,
+          0.2581,
+          0.4839,
+          0.4839,
+          0.5484,
+          0.5484,
+          1.0
+        ],
+        "tpr": [
+          0.0,
+          0.0105,
+          0.3789,
+          0.4,
+          0.6632,
+          0.6632,
+          0.8316,
+          0.8316,
+          0.8632,
+          0.8632,
+          0.8842,
+          0.8842,
+          0.9158,
+          0.9158,
+          0.9368,
+          0.9368,
+          0.9684,
+          0.9684,
+          0.9789,
+          0.9789,
+          0.9895,
+          0.9895,
+          1.0,
+          1.0
+        ],
+        "thresholds": [
+          1.0,
+          0.9874,
+          0.98,
+          0.9797,
+          0.9638,
+          0.9634,
+          0.8151,
+          0.7959,
+          0.7758,
+          0.7193,
+          0.6676,
+          0.6238,
+          0.5163,
+          0.5112,
+          0.4159,
+          0.4043,
+          0.3436,
+          0.1935,
+          0.1862,
+          0.1239,
+          0.115,
+          0.0619,
+          0.0614,
+          0.0168
+        ]
+      }
+    },
+    "tta_4view_test": {
+      "accuracy": 0.8968,
+      "precision": 0.9457,
+      "recall": 0.9158,
+      "f1_score": 0.9305,
+      "macro_f1": 0.8652,
+      "specificity": 0.8387,
+      "roc_auc": 0.9654,
+      "confusion_matrix": {
+        "tn": 26,
+        "fp": 5,
+        "fn": 8,
+        "tp": 87,
+        "matrix": [
+          [
+            26,
+            5
+          ],
+          [
+            8,
+            87
+          ]
+        ]
+      },
+      "roc_curve": {
+        "fpr": [
+          0.0,
+          0.0,
+          0.0,
+          0.0323,
+          0.0323,
+          0.129,
+          0.129,
+          0.1613,
+          0.1613,
+          0.1935,
+          0.1935,
+          0.2581,
+          0.2581,
+          0.4839,
+          0.4839,
+          1.0
+        ],
+        "tpr": [
+          0.0,
+          0.0105,
+          0.6737,
+          0.6737,
+          0.8632,
+          0.8632,
+          0.8737,
+          0.8737,
+          0.9474,
+          0.9474,
+          0.9579,
+          0.9579,
+          0.9895,
+          0.9895,
+          1.0,
+          1.0
+        ],
+        "thresholds": [
+          1.0,
+          0.9875,
+          0.9569,
+          0.9557,
+          0.8151,
+          0.6298,
+          0.5956,
+          0.5813,
+          0.3692,
+          0.3524,
+          0.3416,
+          0.2768,
+          0.1886,
+          0.1032,
+          0.097,
+          0.0166
+        ]
+      },
+      "mean_multi_view_spread_percent": 2.98
+    },
+    "gradcam_verification": {
+      "source_test_image": "dataset/stage2_biopsy/test/cancerous/OSCC_400x_422.jpg",
+      "gradcam_image": "ml_engine/results/stage2_gradcam_sample.png",
+      "predicted_class": 1,
+      "cancer_probability": 0.9874,
+      "base64_png_chars": 131580
+    }
+  }
+}

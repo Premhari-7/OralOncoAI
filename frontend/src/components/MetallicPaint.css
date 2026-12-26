@@ -1,0 +1,38 @@
+.metallic-paint {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  contain: strict;
+}
+
+.metallic-paint-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+}
+
+/* Keep wrapper & canvas backgrounds 100% transparent — glow lives inside the shader only */
+.metallic-paint--color-glow,
+.metallic-paint--text-glow,
+html.dark .metallic-paint--color-glow,
+html.dark .metallic-paint--text-glow {
+  background: transparent !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+
+.metallic-paint--color-glow::before,
+.metallic-paint--color-glow::after,
+.metallic-paint--text-glow::before,
+.metallic-paint--text-glow::after {
+  content: none !important;
+  display: none !important;
+}
+
+@media print {
+  .metallic-paint {
+    display: none !important;
+  }
+}

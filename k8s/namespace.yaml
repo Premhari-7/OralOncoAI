@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: oraloncoai
+  labels:
+    app.kubernetes.io/name: oraloncoai
+    app.kubernetes.io/part-of: oraloncoai

@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: oraloncoai-frontend
+  namespace: oraloncoai
+  labels:
+    app: oraloncoai-frontend
+    app.kubernetes.io/name: oraloncoai
+    app.kubernetes.io/component: frontend
+spec:
+  type: ClusterIP
+  selector:
+    app: oraloncoai-frontend
+  ports:
+    - name: http
+      port: 80
+      targetPort: 80
+      protocol: TCP

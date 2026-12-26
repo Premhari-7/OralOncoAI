@@ -1,0 +1,235 @@
+{
+  "gatekeeper_config": {
+    "blur_threshold": 35.0,
+    "glare_threshold": 0.45,
+    "min_dimension_px": 64,
+    "stage1_threshold": 0.538,
+    "stage2_threshold": 0.616
+  },
+  "in_domain_validation": {
+    "valid_stage1_oral_photos": {
+      "total": 154,
+      "accepted": 143,
+      "rejected": 11,
+      "valid_acceptance_rate": 0.9286,
+      "false_rejection_rate": 0.0714,
+      "reason_breakdown": {
+        "BLURRY_IMAGE": 10,
+        "OK": 143,
+        "OUT_OF_DISTRIBUTION": 1
+      }
+    },
+    "valid_stage2_biopsy_slides": {
+      "total": 120,
+      "accepted": 119,
+      "rejected": 1,
+      "valid_acceptance_rate": 0.9917,
+      "false_rejection_rate": 0.0083,
+      "reason_breakdown": {
+        "OK": 119,
+        "OUT_OF_DISTRIBUTION": 1
+      }
+    }
+  },
+  "cross_stage_wrong_workflow": {
+    "biopsy_uploaded_to_stage1": {
+      "total": 120,
+      "rejected": 120,
+      "accepted": 0,
+      "correct_rejection_rate": 1.0,
+      "false_acceptance_rate": 0.0,
+      "reason_breakdown": {
+        "WRONG_STAGE_IMAGE": 119,
+        "OUT_OF_DISTRIBUTION": 1
+      }
+    },
+    "oral_photo_uploaded_to_stage2": {
+      "total": 154,
+      "rejected": 154,
+      "accepted": 0,
+      "correct_rejection_rate": 1.0,
+      "false_acceptance_rate": 0.0,
+      "reason_breakdown": {
+        "BLURRY_IMAGE": 10,
+        "WRONG_STAGE_IMAGE": 143,
+        "OUT_OF_DISTRIBUTION": 1
+      }
+    }
+  },
+  "quality_degraded_probes": {
+    "blurry_images_stage1_guard": {
+      "total": 20,
+      "rejected": 20,
+      "accepted": 0,
+      "correct_rejection_rate": 1.0,
+      "false_acceptance_rate": 0.0,
+      "reason_breakdown": {
+        "BLURRY_IMAGE": 20
+      }
+    },
+    "blurry_images_stage2_guard": {
+      "total": 20,
+      "rejected": 1,
+      "accepted": 19,
+      "correct_rejection_rate": 0.05,
+      "false_acceptance_rate": 0.95,
+      "reason_breakdown": {
+        "OK": 19,
+        "BLURRY_IMAGE": 1
+      }
+    },
+    "flash_glare_stage1_guard": {
+      "total": 20,
+      "rejected": 20,
+      "accepted": 0,
+      "correct_rejection_rate": 1.0,
+      "false_acceptance_rate": 0.0,
+      "reason_breakdown": {
+        "FLASH_GLARE": 20
+      }
+    },
+    "flash_glare_stage2_guard": {
+      "total": 20,
+      "rejected": 20,
+      "accepted": 0,
+      "correct_rejection_rate": 1.0,
+      "false_acceptance_rate": 0.0,
+      "reason_breakdown": {
+        "FLASH_GLARE": 20
+      }
+    },
+    "low_res_lt64_stage1_guard": {
+      "total": 15,
+      "rejected": 15,
+      "accepted": 0,
+      "correct_rejection_rate": 1.0,
+      "false_acceptance_rate": 0.0,
+      "reason_breakdown": {
+        "LOW_RESOLUTION": 15
+      }
+    },
+    "low_res_lt64_stage2_guard": {
+      "total": 15,
+      "rejected": 15,
+      "accepted": 0,
+      "correct_rejection_rate": 1.0,
+      "false_acceptance_rate": 0.0,
+      "reason_breakdown": {
+        "LOW_RESOLUTION": 15
+      }
+    }
+  },
+  "synthetic_ood_domains": {
+    "everyday_objects_vs_stage1": {
+      "total": 25,
+      "rejected": 25,
+      "accepted": 0,
+      "correct_rejection_rate": 1.0,
+      "false_acceptance_rate": 0.0,
+      "reason_breakdown": {
+        "OUT_OF_DISTRIBUTION": 25
+      }
+    },
+    "everyday_objects_vs_stage2": {
+      "total": 25,
+      "rejected": 25,
+      "accepted": 0,
+      "correct_rejection_rate": 1.0,
+      "false_acceptance_rate": 0.0,
+      "reason_breakdown": {
+        "OUT_OF_DISTRIBUTION": 25
+      }
+    },
+    "human_portraits_vs_stage1": {
+      "total": 25,
+      "rejected": 25,
+      "accepted": 0,
+      "correct_rejection_rate": 1.0,
+      "false_acceptance_rate": 0.0,
+      "reason_breakdown": {
+        "OUT_OF_DISTRIBUTION": 25
+      }
+    },
+    "human_portraits_vs_stage2": {
+      "total": 25,
+      "rejected": 25,
+      "accepted": 0,
+      "correct_rejection_rate": 1.0,
+      "false_acceptance_rate": 0.0,
+      "reason_breakdown": {
+        "OUT_OF_DISTRIBUTION": 25
+      }
+    },
+    "skin_lesions_vs_stage1": {
+      "total": 25,
+      "rejected": 25,
+      "accepted": 0,
+      "correct_rejection_rate": 1.0,
+      "false_acceptance_rate": 0.0,
+      "reason_breakdown": {
+        "OUT_OF_DISTRIBUTION": 25
+      }
+    },
+    "skin_lesions_vs_stage2": {
+      "total": 25,
+      "rejected": 25,
+      "accepted": 0,
+      "correct_rejection_rate": 1.0,
+      "false_acceptance_rate": 0.0,
+      "reason_breakdown": {
+        "OUT_OF_DISTRIBUTION": 25
+      }
+    },
+    "dental_xrays_vs_stage1": {
+      "total": 25,
+      "rejected": 25,
+      "accepted": 0,
+      "correct_rejection_rate": 1.0,
+      "false_acceptance_rate": 0.0,
+      "reason_breakdown": {
+        "OUT_OF_DISTRIBUTION": 25
+      }
+    },
+    "dental_xrays_vs_stage2": {
+      "total": 25,
+      "rejected": 25,
+      "accepted": 0,
+      "correct_rejection_rate": 1.0,
+      "false_acceptance_rate": 0.0,
+      "reason_breakdown": {
+        "OUT_OF_DISTRIBUTION": 25
+      }
+    },
+    "other_medical_scans_vs_stage1": {
+      "total": 25,
+      "rejected": 25,
+      "accepted": 0,
+      "correct_rejection_rate": 1.0,
+      "false_acceptance_rate": 0.0,
+      "reason_breakdown": {
+        "OUT_OF_DISTRIBUTION": 25
+      }
+    },
+    "other_medical_scans_vs_stage2": {
+      "total": 25,
+      "rejected": 25,
+      "accepted": 0,
+      "correct_rejection_rate": 1.0,
+      "false_acceptance_rate": 0.0,
+      "reason_breakdown": {
+        "OUT_OF_DISTRIBUTION": 25
+      }
+    }
+  },
+  "overall_summary": {
+    "valid_total": 274,
+    "valid_accepted": 262,
+    "valid_acceptance_rate": 0.9562,
+    "false_rejection_rate": 0.0438,
+    "ood_quality_total": 634,
+    "ood_quality_rejected": 615,
+    "correct_rejection_rate": 0.97,
+    "false_acceptance_rate": 0.03,
+    "provenance_note": "In-domain and cross-stage tests use untouched real validation images; blur/glare/low-res use real val degradations; non-oral domains use deterministic synthetic probes."
+  }
+}

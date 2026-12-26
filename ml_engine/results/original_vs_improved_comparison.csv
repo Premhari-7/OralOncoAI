@@ -1,0 +1,5 @@
+Stage,Model_Version,Architecture,TTA_Mode,Threshold,Accuracy_Pct,Precision_Pct,Sensitivity_Pct,Specificity_Pct,Macro_F1_Pct,Weighted_F1_Pct,ROC_AUC,PR_AUC,Delta_Acc_pp,Delta_MacroF1_pp,Promoted
+stage1_clinical,Current_Frozen_Original,tf_efficientnetv2_s+oral_hybrid,6view,0.25,90.32,89.89,93.02,86.96,90.16,90.3,0.9815,0.9865,0.0,0.0,Baseline
+stage1_clinical,Post_Improvement_Candidate,tf_efficientnetv2_s@300,2view,0.5,93.55,96.34,91.86,95.65,93.5,93.56,0.985,0.989,3.23,3.34,True
+stage2_biopsy,Current_Frozen_Original,densenet201,single,0.64,91.27,94.68,93.68,83.87,88.36,91.32,0.9823,0.9943,0.0,0.0,Baseline
+stage2_biopsy,Post_Improvement_Candidate,densenet201@224+densenet201@288,single,0.64,92.06,95.7,93.68,87.1,89.53,92.15,0.9813,0.9938,0.79,1.17,True

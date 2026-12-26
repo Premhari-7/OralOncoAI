@@ -1,0 +1,25 @@
+# Scales the stateless React/Nginx frontend tier automatically on CPU load.
+# ML inference pods (`oraloncoai-backend`) are intentionally NOT autoscaled via simple CPU HPA
+# because PyTorch checkpoints occupy significant RAM/VRAM; use GPU node pools or ReadOnlyMany PVCs
+# with queue-based workers if scaling ML inference horizontally.
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: oraloncoai-frontend-hpa
+  namespace: oraloncoai
+  labels:
+    app.kubernetes.io/name: oraloncoai
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: oraloncoai-frontend
+  minReplicas: 2
+  maxReplicas: 6
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 70

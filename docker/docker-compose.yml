@@ -1,0 +1,122 @@
+name: oraloncoai
+
+services:
+  mongo:
+    image: mongo:7
+    container_name: oraloncoai-mongo
+    restart: unless-stopped
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+  # Default CPU FastAPI + PyTorch inference service
+  backend:
+    build:
+      context: ..
+      dockerfile: docker/backend.Dockerfile
+      args:
+        PIP_EXTRA_INDEX_URL: https://download.pytorch.org/whl/cpu
+    container_name: oraloncoai-backend
+    restart: unless-stopped
+    ports:
+      - "${PORT:-8000}:8000"
+    environment:
+      PORT: ${PORT:-8000}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173,http://localhost:8080,http://localhost}
+      MONGO_URI: ${MONGO_URI:-mongodb://mongo:27017}
+      MONGO_DB_NAME: ${MONGO_DB_NAME:-oral_cancer_db}
+      MONGO_COLLECTION: ${MONGO_COLLECTION:-predictions}
+      LOCAL_HISTORY_PATH: /app/data/local_history.json
+      MODELS_DIR: /app/ml_engine/models
+      RESULTS_DIR: /app/ml_engine/results
+      OOD_CENTROIDS_PATH: /app/backend/config/ood_centroids.pt
+      TORCH_HOME: /app/ml_engine/.cache/torch
+      HF_HOME: /app/ml_engine/.cache/huggingface
+      HF_HUB_OFFLINE: ${HF_HUB_OFFLINE:-0}
+      NO_ALBUMENTATIONS_UPDATE: "1"
+    volumes:
+      # Mount local Stage 1 & Stage 2 .pth checkpoints read-only (no 400MB+ weight bloat in image layers)
+      - ../ml_engine/models:/app/ml_engine/models:ro
+      - oralonco_hf_cache:/app/ml_engine/.cache
+      - oralonco_data:/app/data
+    depends_on:
+      mongo:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8000/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 45s
+
+  # Optional NVIDIA GPU inference profile:
+  # Run with: docker compose -f docker/docker-compose.yml --profile gpu up --build backend-gpu mongo
+  backend-gpu:
+    profiles: ["gpu"]
+    build:
+      context: ..
+      dockerfile: docker/backend.Dockerfile
+      args:
+        PIP_EXTRA_INDEX_URL: https://download.pytorch.org/whl/cu121
+    container_name: oraloncoai-backend-gpu
+    restart: unless-stopped
+    ports:
+      - "${GPU_PORT:-8001}:8000"
+    environment:
+      PORT: "8000"
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173,http://localhost:8080,http://localhost}
+      MONGO_URI: ${MONGO_URI:-mongodb://mongo:27017}
+      MONGO_DB_NAME: ${MONGO_DB_NAME:-oral_cancer_db}
+      MONGO_COLLECTION: ${MONGO_COLLECTION:-predictions}
+      LOCAL_HISTORY_PATH: /app/data/local_history.json
+      MODELS_DIR: /app/ml_engine/models
+      RESULTS_DIR: /app/ml_engine/results
+      OOD_CENTROIDS_PATH: /app/backend/config/ood_centroids.pt
+      TORCH_HOME: /app/ml_engine/.cache/torch
+      HF_HOME: /app/ml_engine/.cache/huggingface
+      HF_HUB_OFFLINE: ${HF_HUB_OFFLINE:-0}
+      NO_ALBUMENTATIONS_UPDATE: "1"
+    volumes:
+      - ../ml_engine/models:/app/ml_engine/models:ro
+      - oralonco_hf_cache:/app/ml_engine/.cache
+      - oralonco_data:/app/data
+    depends_on:
+      mongo:
+        condition: service_healthy
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+  frontend:
+    build:
+      context: ..
+      dockerfile: docker/frontend.Dockerfile
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-}
+    container_name: oraloncoai-frontend
+    restart: unless-stopped
+    ports:
+      - "${FRONTEND_PORT:-5173}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:80/ || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  mongo_data:
+  oralonco_data:
+  oralonco_hf_cache:

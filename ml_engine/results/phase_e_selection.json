@@ -1,0 +1,1617 @@
+{
+  "stage2_biopsy": {
+    "is_ensemble": false,
+    "members": [
+      {
+        "exp_id": "S2_R3_03_densenet201",
+        "arch": "densenet201",
+        "img_size": 224,
+        "preproc_mode": "lab_clahe_12",
+        "reinhard_stats": null,
+        "ckpt_path": "D:\\Major_Project\\Oral_cancer_prediction\\ml_engine\\models\\experiments\\S2_R3_03_densenet201.pth"
+      }
+    ],
+    "weights": [
+      1.0
+    ],
+    "tta_mode": "single",
+    "temperature": 1.0,
+    "cal_before": {
+      "nll": 0.1325,
+      "brier_score": 0.0345,
+      "ece": 0.0358
+    },
+    "cal_after": {
+      "nll": 0.1325,
+      "brier_score": 0.0345,
+      "ece": 0.0358
+    },
+    "threshold": 0.64,
+    "val_score": 0.9686,
+    "val_metrics": {
+      "accuracy": 0.9667,
+      "precision": 0.9681,
+      "recall": 0.9891,
+      "sensitivity": 0.9891,
+      "specificity": 0.8929,
+      "balanced_accuracy": 0.941,
+      "f1_score": 0.9785,
+      "macro_f1": 0.9522,
+      "roc_auc": 0.9849,
+      "pr_auc": 0.9951,
+      "confusion_matrix": {
+        "tn": 25,
+        "fp": 3,
+        "fn": 1,
+        "tp": 91
+      }
+    },
+    "promoted_over_baseline": true,
+    "baseline_val_floor": 0.8924,
+    "sensitivity_floor": 0.92,
+    "tta_ablation_val": {
+      "single": {
+        "val_score": 0.9613,
+        "spread_pct": 0.0,
+        "metrics_050": {
+          "accuracy": 0.9583,
+          "precision": 0.9485,
+          "recall": 1.0,
+          "sensitivity": 1.0,
+          "specificity": 0.8214,
+          "balanced_accuracy": 0.9107,
+          "f1_score": 0.9735,
+          "macro_f1": 0.9378,
+          "roc_auc": 0.9849,
+          "pr_auc": 0.9951,
+          "confusion_matrix": {
+            "tn": 23,
+            "fp": 5,
+            "fn": 0,
+            "tp": 92
+          }
+        }
+      },
+      "4view": {
+        "val_score": 0.9558,
+        "spread_pct": 1.76,
+        "metrics_050": {
+          "accuracy": 0.95,
+          "precision": 0.9479,
+          "recall": 0.9891,
+          "sensitivity": 0.9891,
+          "specificity": 0.8214,
+          "balanced_accuracy": 0.9053,
+          "f1_score": 0.9681,
+          "macro_f1": 0.9264,
+          "roc_auc": 0.9852,
+          "pr_auc": 0.9953,
+          "confusion_matrix": {
+            "tn": 23,
+            "fp": 5,
+            "fn": 1,
+            "tp": 91
+          }
+        }
+      },
+      "6view": {
+        "val_score": 0.9564,
+        "spread_pct": 2.07,
+        "metrics_050": {
+          "accuracy": 0.95,
+          "precision": 0.9479,
+          "recall": 0.9891,
+          "sensitivity": 0.9891,
+          "specificity": 0.8214,
+          "balanced_accuracy": 0.9053,
+          "f1_score": 0.9681,
+          "macro_f1": 0.9264,
+          "roc_auc": 0.9864,
+          "pr_auc": 0.9957,
+          "confusion_matrix": {
+            "tn": 23,
+            "fp": 5,
+            "fn": 1,
+            "tp": 91
+          }
+        }
+      }
+    },
+    "single_best_val_opt": {
+      "exp_id": "S2_R3_03_densenet201",
+      "arch": "densenet201",
+      "threshold": 0.64,
+      "temperature": 1.0,
+      "val_score": 0.9686,
+      "val_metrics": {
+        "accuracy": 0.9667,
+        "precision": 0.9681,
+        "recall": 0.9891,
+        "sensitivity": 0.9891,
+        "specificity": 0.8929,
+        "balanced_accuracy": 0.941,
+        "f1_score": 0.9785,
+        "macro_f1": 0.9522,
+        "roc_auc": 0.9849,
+        "pr_auc": 0.9951,
+        "confusion_matrix": {
+          "tn": 25,
+          "fp": 3,
+          "fn": 1,
+          "tp": 91
+        }
+      }
+    },
+    "ensemble_trials_summary": [
+      {
+        "arches": [
+          "densenet201",
+          "convnext_tiny"
+        ],
+        "weights": [
+          0.5,
+          0.5
+        ],
+        "threshold": 0.48,
+        "temperature": 0.8414,
+        "val_score": 0.9637,
+        "val_metrics": {
+          "accuracy": 0.9583,
+          "precision": 0.9485,
+          "recall": 1.0,
+          "sensitivity": 1.0,
+          "specificity": 0.8214,
+          "balanced_accuracy": 0.9107,
+          "f1_score": 0.9735,
+          "macro_f1": 0.9378,
+          "roc_auc": 0.9895,
+          "pr_auc": 0.9969,
+          "confusion_matrix": {
+            "tn": 23,
+            "fp": 5,
+            "fn": 0,
+            "tp": 92
+          }
+        }
+      },
+      {
+        "arches": [
+          "densenet201",
+          "convnext_tiny"
+        ],
+        "weights": [
+          0.6,
+          0.4
+        ],
+        "threshold": 0.5,
+        "temperature": 0.8321,
+        "val_score": 0.9631,
+        "val_metrics": {
+          "accuracy": 0.9583,
+          "precision": 0.9485,
+          "recall": 1.0,
+          "sensitivity": 1.0,
+          "specificity": 0.8214,
+          "balanced_accuracy": 0.9107,
+          "f1_score": 0.9735,
+          "macro_f1": 0.9378,
+          "roc_auc": 0.9884,
+          "pr_auc": 0.9965,
+          "confusion_matrix": {
+            "tn": 23,
+            "fp": 5,
+            "fn": 0,
+            "tp": 92
+          }
+        }
+      },
+      {
+        "arches": [
+          "densenet201",
+          "convnext_tiny"
+        ],
+        "weights": [
+          0.7,
+          0.3
+        ],
+        "threshold": 0.5,
+        "temperature": 0.8352,
+        "val_score": 0.9631,
+        "val_metrics": {
+          "accuracy": 0.9583,
+          "precision": 0.9485,
+          "recall": 1.0,
+          "sensitivity": 1.0,
+          "specificity": 0.8214,
+          "balanced_accuracy": 0.9107,
+          "f1_score": 0.9735,
+          "macro_f1": 0.9378,
+          "roc_auc": 0.9884,
+          "pr_auc": 0.9965,
+          "confusion_matrix": {
+            "tn": 23,
+            "fp": 5,
+            "fn": 0,
+            "tp": 92
+          }
+        }
+      },
+      {
+        "arches": [
+          "densenet201",
+          "inception_v3"
+        ],
+        "weights": [
+          0.5,
+          0.5
+        ],
+        "threshold": 0.42,
+        "temperature": 1.0739,
+        "val_score": 0.9614,
+        "val_metrics": {
+          "accuracy": 0.9667,
+          "precision": 0.9583,
+          "recall": 1.0,
+          "sensitivity": 1.0,
+          "specificity": 0.8571,
+          "balanced_accuracy": 0.9286,
+          "f1_score": 0.9787,
+          "macro_f1": 0.9509,
+          "roc_auc": 0.972,
+          "pr_auc": 0.9904,
+          "confusion_matrix": {
+            "tn": 24,
+            "fp": 4,
+            "fn": 0,
+            "tp": 92
+          }
+        }
+      },
+      {
+        "arches": [
+          "densenet201",
+          "inception_v3"
+        ],
+        "weights": [
+          0.6,
+          0.4
+        ],
+        "threshold": 0.49,
+        "temperature": 1.0435,
+        "val_score": 0.9623,
+        "val_metrics": {
+          "accuracy": 0.9667,
+          "precision": 0.9583,
+          "recall": 1.0,
+          "sensitivity": 1.0,
+          "specificity": 0.8571,
+          "balanced_accuracy": 0.9286,
+          "f1_score": 0.9787,
+          "macro_f1": 0.9509,
+          "roc_auc": 0.9736,
+          "pr_auc": 0.9911,
+          "confusion_matrix": {
+            "tn": 24,
+            "fp": 4,
+            "fn": 0,
+            "tp": 92
+          }
+        }
+      },
+      {
+        "arches": [
+          "densenet201",
+          "inception_v3"
+        ],
+        "weights": [
+          0.7,
+          0.3
+        ],
+        "threshold": 0.5,
+        "temperature": 1.0,
+        "val_score": 0.964,
+        "val_metrics": {
+          "accuracy": 0.9667,
+          "precision": 0.9583,
+          "recall": 1.0,
+          "sensitivity": 1.0,
+          "specificity": 0.8571,
+          "balanced_accuracy": 0.9286,
+          "f1_score": 0.9787,
+          "macro_f1": 0.9509,
+          "roc_auc": 0.9771,
+          "pr_auc": 0.9924,
+          "confusion_matrix": {
+            "tn": 24,
+            "fp": 4,
+            "fn": 0,
+            "tp": 92
+          }
+        }
+      },
+      {
+        "arches": [
+          "densenet201",
+          "efficientnet_b0"
+        ],
+        "weights": [
+          0.5,
+          0.5
+        ],
+        "threshold": 0.53,
+        "temperature": 0.8731,
+        "val_score": 0.9653,
+        "val_metrics": {
+          "accuracy": 0.9667,
+          "precision": 0.9583,
+          "recall": 1.0,
+          "sensitivity": 1.0,
+          "specificity": 0.8571,
+          "balanced_accuracy": 0.9286,
+          "f1_score": 0.9787,
+          "macro_f1": 0.9509,
+          "roc_auc": 0.9798,
+          "pr_auc": 0.9934,
+          "confusion_matrix": {
+            "tn": 24,
+            "fp": 4,
+            "fn": 0,
+            "tp": 92
+          }
+        }
+      },
+      {
+        "arches": [
+          "densenet201",
+          "efficientnet_b0"
+        ],
+        "weights": [
+          0.6,
+          0.4
+        ],
+        "threshold": 0.5,
+        "temperature": 0.8745,
+        "val_score": 0.9657,
+        "val_metrics": {
+          "accuracy": 0.9667,
+          "precision": 0.9583,
+          "recall": 1.0,
+          "sensitivity": 1.0,
+          "specificity": 0.8571,
+          "balanced_accuracy": 0.9286,
+          "f1_score": 0.9787,
+          "macro_f1": 0.9509,
+          "roc_auc": 0.9806,
+          "pr_auc": 0.9937,
+          "confusion_matrix": {
+            "tn": 24,
+            "fp": 4,
+            "fn": 0,
+            "tp": 92
+          }
+        }
+      },
+      {
+        "arches": [
+          "densenet201",
+          "efficientnet_b0"
+        ],
+        "weights": [
+          0.7,
+          0.3
+        ],
+        "threshold": 0.5,
+        "temperature": 0.8841,
+        "val_score": 0.9669,
+        "val_metrics": {
+          "accuracy": 0.9667,
+          "precision": 0.9583,
+          "recall": 1.0,
+          "sensitivity": 1.0,
+          "specificity": 0.8571,
+          "balanced_accuracy": 0.9286,
+          "f1_score": 0.9787,
+          "macro_f1": 0.9509,
+          "roc_auc": 0.9829,
+          "pr_auc": 0.9945,
+          "confusion_matrix": {
+            "tn": 24,
+            "fp": 4,
+            "fn": 0,
+            "tp": 92
+          }
+        }
+      },
+      {
+        "arches": [
+          "convnext_tiny",
+          "inception_v3"
+        ],
+        "weights": [
+          0.5,
+          0.5
+        ],
+        "threshold": 0.39,
+        "temperature": 1.0,
+        "val_score": 0.9548,
+        "val_metrics": {
+          "accuracy": 0.95,
+          "precision": 0.9479,
+          "recall": 0.9891,
+          "sensitivity": 0.9891,
+          "specificity": 0.8214,
+          "balanced_accuracy": 0.9053,
+          "f1_score": 0.9681,
+          "macro_f1": 0.9264,
+          "roc_auc": 0.9833,
+          "pr_auc": 0.995,
+          "confusion_matrix": {
+            "tn": 23,
+            "fp": 5,
+            "fn": 1,
+            "tp": 91
+          }
+        }
+      },
+      {
+        "arches": [
+          "convnext_tiny",
+          "inception_v3"
+        ],
+        "weights": [
+          0.6,
+          0.4
+        ],
+        "threshold": 0.42,
+        "temperature": 1.0,
+        "val_score": 0.9555,
+        "val_metrics": {
+          "accuracy": 0.95,
+          "precision": 0.9479,
+          "recall": 0.9891,
+          "sensitivity": 0.9891,
+          "specificity": 0.8214,
+          "balanced_accuracy": 0.9053,
+          "f1_score": 0.9681,
+          "macro_f1": 0.9264,
+          "roc_auc": 0.9845,
+          "pr_auc": 0.9953,
+          "confusion_matrix": {
+            "tn": 23,
+            "fp": 5,
+            "fn": 1,
+            "tp": 91
+          }
+        }
+      },
+      {
+        "arches": [
+          "convnext_tiny",
+          "inception_v3"
+        ],
+        "weights": [
+          0.7,
+          0.3
+        ],
+        "threshold": 0.45,
+        "temperature": 1.0,
+        "val_score": 0.955,
+        "val_metrics": {
+          "accuracy": 0.95,
+          "precision": 0.9479,
+          "recall": 0.9891,
+          "sensitivity": 0.9891,
+          "specificity": 0.8214,
+          "balanced_accuracy": 0.9053,
+          "f1_score": 0.9681,
+          "macro_f1": 0.9264,
+          "roc_auc": 0.9837,
+          "pr_auc": 0.9951,
+          "confusion_matrix": {
+            "tn": 23,
+            "fp": 5,
+            "fn": 1,
+            "tp": 91
+          }
+        }
+      },
+      {
+        "arches": [
+          "convnext_tiny",
+          "efficientnet_b0"
+        ],
+        "weights": [
+          0.5,
+          0.5
+        ],
+        "threshold": 0.54,
+        "temperature": 0.8692,
+        "val_score": 0.9533,
+        "val_metrics": {
+          "accuracy": 0.95,
+          "precision": 0.9479,
+          "recall": 0.9891,
+          "sensitivity": 0.9891,
+          "specificity": 0.8214,
+          "balanced_accuracy": 0.9053,
+          "f1_score": 0.9681,
+          "macro_f1": 0.9264,
+          "roc_auc": 0.9802,
+          "pr_auc": 0.9938,
+          "confusion_matrix": {
+            "tn": 23,
+            "fp": 5,
+            "fn": 1,
+            "tp": 91
+          }
+        }
+      },
+      {
+        "arches": [
+          "convnext_tiny",
+          "efficientnet_b0"
+        ],
+        "weights": [
+          0.6,
+          0.4
+        ],
+        "threshold": 0.5,
+        "temperature": 0.8779,
+        "val_score": 0.9539,
+        "val_metrics": {
+          "accuracy": 0.95,
+          "precision": 0.9479,
+          "recall": 0.9891,
+          "sensitivity": 0.9891,
+          "specificity": 0.8214,
+          "balanced_accuracy": 0.9053,
+          "f1_score": 0.9681,
+          "macro_f1": 0.9264,
+          "roc_auc": 0.9814,
+          "pr_auc": 0.9942,
+          "confusion_matrix": {
+            "tn": 23,
+            "fp": 5,
+            "fn": 1,
+            "tp": 91
+          }
+        }
+      },
+      {
+        "arches": [
+          "convnext_tiny",
+          "efficientnet_b0"
+        ],
+        "weights": [
+          0.7,
+          0.3
+        ],
+        "threshold": 0.5,
+        "temperature": 0.8981,
+        "val_score": 0.9541,
+        "val_metrics": {
+          "accuracy": 0.95,
+          "precision": 0.9479,
+          "recall": 0.9891,
+          "sensitivity": 0.9891,
+          "specificity": 0.8214,
+          "balanced_accuracy": 0.9053,
+          "f1_score": 0.9681,
+          "macro_f1": 0.9264,
+          "roc_auc": 0.9818,
+          "pr_auc": 0.9944,
+          "confusion_matrix": {
+            "tn": 23,
+            "fp": 5,
+            "fn": 1,
+            "tp": 91
+          }
+        }
+      },
+      {
+        "arches": [
+          "inception_v3",
+          "efficientnet_b0"
+        ],
+        "weights": [
+          0.5,
+          0.5
+        ],
+        "threshold": 0.46,
+        "temperature": 1.0,
+        "val_score": 0.9542,
+        "val_metrics": {
+          "accuracy": 0.9583,
+          "precision": 0.9579,
+          "recall": 0.9891,
+          "sensitivity": 0.9891,
+          "specificity": 0.8571,
+          "balanced_accuracy": 0.9231,
+          "f1_score": 0.9733,
+          "macro_f1": 0.9395,
+          "roc_auc": 0.9689,
+          "pr_auc": 0.9896,
+          "confusion_matrix": {
+            "tn": 24,
+            "fp": 4,
+            "fn": 1,
+            "tp": 91
+          }
+        }
+      },
+      {
+        "arches": [
+          "inception_v3",
+          "efficientnet_b0"
+        ],
+        "weights": [
+          0.6,
+          0.4
+        ],
+        "threshold": 0.42,
+        "temperature": 1.0,
+        "val_score": 0.9535,
+        "val_metrics": {
+          "accuracy": 0.9583,
+          "precision": 0.9579,
+          "recall": 0.9891,
+          "sensitivity": 0.9891,
+          "specificity": 0.8571,
+          "balanced_accuracy": 0.9231,
+          "f1_score": 0.9733,
+          "macro_f1": 0.9395,
+          "roc_auc": 0.9674,
+          "pr_auc": 0.9889,
+          "confusion_matrix": {
+            "tn": 24,
+            "fp": 4,
+            "fn": 1,
+            "tp": 91
+          }
+        }
+      },
+      {
+        "arches": [
+          "inception_v3",
+          "efficientnet_b0"
+        ],
+        "weights": [
+          0.7,
+          0.3
+        ],
+        "threshold": 0.5,
+        "temperature": 1.0734,
+        "val_score": 0.947,
+        "val_metrics": {
+          "accuracy": 0.95,
+          "precision": 0.9574,
+          "recall": 0.9783,
+          "sensitivity": 0.9783,
+          "specificity": 0.8571,
+          "balanced_accuracy": 0.9177,
+          "f1_score": 0.9677,
+          "macro_f1": 0.9283,
+          "roc_auc": 0.9658,
+          "pr_auc": 0.9882,
+          "confusion_matrix": {
+            "tn": 24,
+            "fp": 4,
+            "fn": 2,
+            "tp": 90
+          }
+        }
+      },
+      {
+        "arches": [
+          "densenet201",
+          "convnext_tiny",
+          "inception_v3"
+        ],
+        "weights": [
+          0.34,
+          0.33,
+          0.33
+        ],
+        "threshold": 0.33,
+        "temperature": 0.8932,
+        "val_score": 0.9623,
+        "val_metrics": {
+          "accuracy": 0.9583,
+          "precision": 0.9485,
+          "recall": 1.0,
+          "sensitivity": 1.0,
+          "specificity": 0.8214,
+          "balanced_accuracy": 0.9107,
+          "f1_score": 0.9735,
+          "macro_f1": 0.9378,
+          "roc_auc": 0.9868,
+          "pr_auc": 0.996,
+          "confusion_matrix": {
+            "tn": 23,
+            "fp": 5,
+            "fn": 0,
+            "tp": 92
+          }
+        }
+      },
+      {
+        "arches": [
+          "densenet201",
+          "convnext_tiny",
+          "inception_v3"
+        ],
+        "weights": [
+          0.5,
+          0.3,
+          0.2
+        ],
+        "threshold": 0.45,
+        "temperature": 0.8621,
+        "val_score": 0.9629,
+        "val_metrics": {
+          "accuracy": 0.9583,
+          "precision": 0.9485,
+          "recall": 1.0,
+          "sensitivity": 1.0,
+          "specificity": 0.8214,
+          "balanced_accuracy": 0.9107,
+          "f1_score": 0.9735,
+          "macro_f1": 0.9378,
+          "roc_auc": 0.988,
+          "pr_auc": 0.9964,
+          "confusion_matrix": {
+            "tn": 23,
+            "fp": 5,
+            "fn": 0,
+            "tp": 92
+          }
+        }
+      },
+      {
+        "arches": [
+          "densenet201",
+          "convnext_tiny",
+          "inception_v3"
+        ],
+        "weights": [
+          0.4,
+          0.4,
+          0.2
+        ],
+        "threshold": 0.38,
+        "temperature": 0.8643,
+        "val_score": 0.9627,
+        "val_metrics": {
+          "accuracy": 0.9583,
+          "precision": 0.9485,
+          "recall": 1.0,
+          "sensitivity": 1.0,
+          "specificity": 0.8214,
+          "balanced_accuracy": 0.9107,
+          "f1_score": 0.9735,
+          "macro_f1": 0.9378,
+          "roc_auc": 0.9876,
+          "pr_auc": 0.9963,
+          "confusion_matrix": {
+            "tn": 23,
+            "fp": 5,
+            "fn": 0,
+            "tp": 92
+          }
+        }
+      }
+    ]
+  },
+  "stage1_clinical": {
+    "is_ensemble": true,
+    "members": [
+      {
+        "exp_id": "S1_P2_06_effnetv2_s_300",
+        "arch": "tf_efficientnetv2_s",
+        "img_size": 300,
+        "preproc_mode": "gamma_clahe_12",
+        "reinhard_stats": null,
+        "ckpt_path": "D:\\Major_Project\\Oral_cancer_prediction\\ml_engine\\models\\experiments\\S1_P2_06_effnetv2_s_300.pth"
+      },
+      {
+        "exp_id": "S1_P2_08_oral_hybrid",
+        "arch": "oral_hybrid",
+        "img_size": 224,
+        "preproc_mode": "gamma_clahe_12",
+        "reinhard_stats": null,
+        "ckpt_path": "D:\\Major_Project\\Oral_cancer_prediction\\ml_engine\\models\\experiments\\S1_P2_08_oral_hybrid.pth"
+      }
+    ],
+    "weights": [
+      0.5,
+      0.5
+    ],
+    "tta_mode": "6view",
+    "temperature": 0.8073,
+    "cal_before": {
+      "nll": 0.1134,
+      "brier_score": 0.0296,
+      "ece": 0.0358
+    },
+    "cal_after": {
+      "nll": 0.1082,
+      "brier_score": 0.0297,
+      "ece": 0.0363
+    },
+    "threshold": 0.25,
+    "val_score": 0.9839,
+    "val_metrics": {
+      "accuracy": 0.974,
+      "precision": 0.9767,
+      "recall": 0.9767,
+      "sensitivity": 0.9767,
+      "specificity": 0.9706,
+      "balanced_accuracy": 0.9737,
+      "f1_score": 0.9767,
+      "macro_f1": 0.9737,
+      "roc_auc": 0.994,
+      "pr_auc": 0.9957,
+      "confusion_matrix": {
+        "tn": 66,
+        "fp": 2,
+        "fn": 2,
+        "tp": 84
+      }
+    },
+    "promoted_over_baseline": true,
+    "baseline_val_floor": 0.9701,
+    "sensitivity_floor": 0.94,
+    "tta_ablation_val": {
+      "single": {
+        "val_score": 0.9784,
+        "spread_pct": 0.0,
+        "metrics_050": {
+          "accuracy": 0.9675,
+          "precision": 0.988,
+          "recall": 0.9535,
+          "sensitivity": 0.9535,
+          "specificity": 0.9853,
+          "balanced_accuracy": 0.9694,
+          "f1_score": 0.9704,
+          "macro_f1": 0.9672,
+          "roc_auc": 0.9896,
+          "pr_auc": 0.9934,
+          "confusion_matrix": {
+            "tn": 67,
+            "fp": 1,
+            "fn": 4,
+            "tp": 82
+          }
+        }
+      },
+      "4view": {
+        "val_score": 0.9761,
+        "spread_pct": 2.64,
+        "metrics_050": {
+          "accuracy": 0.961,
+          "precision": 0.9878,
+          "recall": 0.9419,
+          "sensitivity": 0.9419,
+          "specificity": 0.9853,
+          "balanced_accuracy": 0.9636,
+          "f1_score": 0.9643,
+          "macro_f1": 0.9607,
+          "roc_auc": 0.9915,
+          "pr_auc": 0.994,
+          "confusion_matrix": {
+            "tn": 67,
+            "fp": 1,
+            "fn": 5,
+            "tp": 81
+          }
+        }
+      },
+      "6view": {
+        "val_score": 0.9791,
+        "spread_pct": 3.32,
+        "metrics_050": {
+          "accuracy": 0.9675,
+          "precision": 0.988,
+          "recall": 0.9535,
+          "sensitivity": 0.9535,
+          "specificity": 0.9853,
+          "balanced_accuracy": 0.9694,
+          "f1_score": 0.9704,
+          "macro_f1": 0.9672,
+          "roc_auc": 0.9911,
+          "pr_auc": 0.9932,
+          "confusion_matrix": {
+            "tn": 67,
+            "fp": 1,
+            "fn": 4,
+            "tp": 82
+          }
+        }
+      }
+    },
+    "single_best_val_opt": {
+      "exp_id": "S1_P2_08_oral_hybrid",
+      "arch": "oral_hybrid",
+      "threshold": 0.42,
+      "temperature": 1.2316,
+      "val_score": 0.9801,
+      "val_metrics": {
+        "accuracy": 0.9675,
+        "precision": 0.9765,
+        "recall": 0.9651,
+        "sensitivity": 0.9651,
+        "specificity": 0.9706,
+        "balanced_accuracy": 0.9679,
+        "f1_score": 0.9708,
+        "macro_f1": 0.9671,
+        "roc_auc": 0.9932,
+        "pr_auc": 0.9949,
+        "confusion_matrix": {
+          "tn": 66,
+          "fp": 2,
+          "fn": 3,
+          "tp": 83
+        }
+      }
+    },
+    "ensemble_trials_summary": [
+      {
+        "arches": [
+          "tf_efficientnetv2_s",
+          "convnext_small"
+        ],
+        "weights": [
+          0.5,
+          0.5
+        ],
+        "threshold": 0.67,
+        "temperature": 0.6977,
+        "val_score": 0.9767,
+        "val_metrics": {
+          "accuracy": 0.961,
+          "precision": 0.9878,
+          "recall": 0.9419,
+          "sensitivity": 0.9419,
+          "specificity": 0.9853,
+          "balanced_accuracy": 0.9636,
+          "f1_score": 0.9643,
+          "macro_f1": 0.9607,
+          "roc_auc": 0.9926,
+          "pr_auc": 0.9941,
+          "confusion_matrix": {
+            "tn": 67,
+            "fp": 1,
+            "fn": 5,
+            "tp": 81
+          }
+        }
+      },
+      {
+        "arches": [
+          "tf_efficientnetv2_s",
+          "convnext_small"
+        ],
+        "weights": [
+          0.6,
+          0.4
+        ],
+        "threshold": 0.48,
+        "temperature": 0.6747,
+        "val_score": 0.9798,
+        "val_metrics": {
+          "accuracy": 0.9675,
+          "precision": 0.9765,
+          "recall": 0.9651,
+          "sensitivity": 0.9651,
+          "specificity": 0.9706,
+          "balanced_accuracy": 0.9679,
+          "f1_score": 0.9708,
+          "macro_f1": 0.9671,
+          "roc_auc": 0.9925,
+          "pr_auc": 0.994,
+          "confusion_matrix": {
+            "tn": 66,
+            "fp": 2,
+            "fn": 3,
+            "tp": 83
+          }
+        }
+      },
+      {
+        "arches": [
+          "tf_efficientnetv2_s",
+          "convnext_small"
+        ],
+        "weights": [
+          0.7,
+          0.3
+        ],
+        "threshold": 0.56,
+        "temperature": 0.6621,
+        "val_score": 0.9797,
+        "val_metrics": {
+          "accuracy": 0.9675,
+          "precision": 0.988,
+          "recall": 0.9535,
+          "sensitivity": 0.9535,
+          "specificity": 0.9853,
+          "balanced_accuracy": 0.9694,
+          "f1_score": 0.9704,
+          "macro_f1": 0.9672,
+          "roc_auc": 0.9923,
+          "pr_auc": 0.9939,
+          "confusion_matrix": {
+            "tn": 67,
+            "fp": 1,
+            "fn": 4,
+            "tp": 82
+          }
+        }
+      },
+      {
+        "arches": [
+          "tf_efficientnetv2_s",
+          "oral_hybrid"
+        ],
+        "weights": [
+          0.5,
+          0.5
+        ],
+        "threshold": 0.25,
+        "temperature": 0.8073,
+        "val_score": 0.9839,
+        "val_metrics": {
+          "accuracy": 0.974,
+          "precision": 0.9767,
+          "recall": 0.9767,
+          "sensitivity": 0.9767,
+          "specificity": 0.9706,
+          "balanced_accuracy": 0.9737,
+          "f1_score": 0.9767,
+          "macro_f1": 0.9737,
+          "roc_auc": 0.994,
+          "pr_auc": 0.9957,
+          "confusion_matrix": {
+            "tn": 66,
+            "fp": 2,
+            "fn": 2,
+            "tp": 84
+          }
+        }
+      },
+      {
+        "arches": [
+          "tf_efficientnetv2_s",
+          "oral_hybrid"
+        ],
+        "weights": [
+          0.6,
+          0.4
+        ],
+        "threshold": 0.42,
+        "temperature": 0.7681,
+        "val_score": 0.9805,
+        "val_metrics": {
+          "accuracy": 0.9675,
+          "precision": 0.9765,
+          "recall": 0.9651,
+          "sensitivity": 0.9651,
+          "specificity": 0.9706,
+          "balanced_accuracy": 0.9679,
+          "f1_score": 0.9708,
+          "macro_f1": 0.9671,
+          "roc_auc": 0.9938,
+          "pr_auc": 0.9956,
+          "confusion_matrix": {
+            "tn": 66,
+            "fp": 2,
+            "fn": 3,
+            "tp": 83
+          }
+        }
+      },
+      {
+        "arches": [
+          "tf_efficientnetv2_s",
+          "oral_hybrid"
+        ],
+        "weights": [
+          0.7,
+          0.3
+        ],
+        "threshold": 0.5,
+        "temperature": 0.736,
+        "val_score": 0.9802,
+        "val_metrics": {
+          "accuracy": 0.9675,
+          "precision": 0.9765,
+          "recall": 0.9651,
+          "sensitivity": 0.9651,
+          "specificity": 0.9706,
+          "balanced_accuracy": 0.9679,
+          "f1_score": 0.9708,
+          "macro_f1": 0.9671,
+          "roc_auc": 0.9933,
+          "pr_auc": 0.9952,
+          "confusion_matrix": {
+            "tn": 66,
+            "fp": 2,
+            "fn": 3,
+            "tp": 83
+          }
+        }
+      },
+      {
+        "arches": [
+          "tf_efficientnetv2_s",
+          "densenet201"
+        ],
+        "weights": [
+          0.5,
+          0.5
+        ],
+        "threshold": 0.47,
+        "temperature": 0.7443,
+        "val_score": 0.9819,
+        "val_metrics": {
+          "accuracy": 0.974,
+          "precision": 0.9881,
+          "recall": 0.9651,
+          "sensitivity": 0.9651,
+          "specificity": 0.9853,
+          "balanced_accuracy": 0.9752,
+          "f1_score": 0.9765,
+          "macro_f1": 0.9737,
+          "roc_auc": 0.9901,
+          "pr_auc": 0.992,
+          "confusion_matrix": {
+            "tn": 67,
+            "fp": 1,
+            "fn": 3,
+            "tp": 83
+          }
+        }
+      },
+      {
+        "arches": [
+          "tf_efficientnetv2_s",
+          "densenet201"
+        ],
+        "weights": [
+          0.6,
+          0.4
+        ],
+        "threshold": 0.44,
+        "temperature": 0.724,
+        "val_score": 0.9822,
+        "val_metrics": {
+          "accuracy": 0.974,
+          "precision": 0.9881,
+          "recall": 0.9651,
+          "sensitivity": 0.9651,
+          "specificity": 0.9853,
+          "balanced_accuracy": 0.9752,
+          "f1_score": 0.9765,
+          "macro_f1": 0.9737,
+          "roc_auc": 0.9906,
+          "pr_auc": 0.9926,
+          "confusion_matrix": {
+            "tn": 67,
+            "fp": 1,
+            "fn": 3,
+            "tp": 83
+          }
+        }
+      },
+      {
+        "arches": [
+          "tf_efficientnetv2_s",
+          "densenet201"
+        ],
+        "weights": [
+          0.7,
+          0.3
+        ],
+        "threshold": 0.42,
+        "temperature": 0.7081,
+        "val_score": 0.9823,
+        "val_metrics": {
+          "accuracy": 0.974,
+          "precision": 0.9881,
+          "recall": 0.9651,
+          "sensitivity": 0.9651,
+          "specificity": 0.9853,
+          "balanced_accuracy": 0.9752,
+          "f1_score": 0.9765,
+          "macro_f1": 0.9737,
+          "roc_auc": 0.9908,
+          "pr_auc": 0.9928,
+          "confusion_matrix": {
+            "tn": 67,
+            "fp": 1,
+            "fn": 3,
+            "tp": 83
+          }
+        }
+      },
+      {
+        "arches": [
+          "convnext_small",
+          "oral_hybrid"
+        ],
+        "weights": [
+          0.5,
+          0.5
+        ],
+        "threshold": 0.5,
+        "temperature": 1.0,
+        "val_score": 0.9807,
+        "val_metrics": {
+          "accuracy": 0.9675,
+          "precision": 0.9765,
+          "recall": 0.9651,
+          "sensitivity": 0.9651,
+          "specificity": 0.9706,
+          "balanced_accuracy": 0.9679,
+          "f1_score": 0.9708,
+          "macro_f1": 0.9671,
+          "roc_auc": 0.9942,
+          "pr_auc": 0.9957,
+          "confusion_matrix": {
+            "tn": 66,
+            "fp": 2,
+            "fn": 3,
+            "tp": 83
+          }
+        }
+      },
+      {
+        "arches": [
+          "convnext_small",
+          "oral_hybrid"
+        ],
+        "weights": [
+          0.6,
+          0.4
+        ],
+        "threshold": 0.52,
+        "temperature": 0.9689,
+        "val_score": 0.9807,
+        "val_metrics": {
+          "accuracy": 0.9675,
+          "precision": 0.9765,
+          "recall": 0.9651,
+          "sensitivity": 0.9651,
+          "specificity": 0.9706,
+          "balanced_accuracy": 0.9679,
+          "f1_score": 0.9708,
+          "macro_f1": 0.9671,
+          "roc_auc": 0.9942,
+          "pr_auc": 0.9957,
+          "confusion_matrix": {
+            "tn": 66,
+            "fp": 2,
+            "fn": 3,
+            "tp": 83
+          }
+        }
+      },
+      {
+        "arches": [
+          "convnext_small",
+          "oral_hybrid"
+        ],
+        "weights": [
+          0.7,
+          0.3
+        ],
+        "threshold": 0.61,
+        "temperature": 0.9562,
+        "val_score": 0.9771,
+        "val_metrics": {
+          "accuracy": 0.961,
+          "precision": 0.9762,
+          "recall": 0.9535,
+          "sensitivity": 0.9535,
+          "specificity": 0.9706,
+          "balanced_accuracy": 0.962,
+          "f1_score": 0.9647,
+          "macro_f1": 0.9606,
+          "roc_auc": 0.9937,
+          "pr_auc": 0.9953,
+          "confusion_matrix": {
+            "tn": 66,
+            "fp": 2,
+            "fn": 4,
+            "tp": 82
+          }
+        }
+      },
+      {
+        "arches": [
+          "convnext_small",
+          "densenet201"
+        ],
+        "weights": [
+          0.5,
+          0.5
+        ],
+        "threshold": 0.72,
+        "temperature": 0.8514,
+        "val_score": 0.9763,
+        "val_metrics": {
+          "accuracy": 0.961,
+          "precision": 0.9878,
+          "recall": 0.9419,
+          "sensitivity": 0.9419,
+          "specificity": 0.9853,
+          "balanced_accuracy": 0.9636,
+          "f1_score": 0.9643,
+          "macro_f1": 0.9607,
+          "roc_auc": 0.9918,
+          "pr_auc": 0.9933,
+          "confusion_matrix": {
+            "tn": 67,
+            "fp": 1,
+            "fn": 5,
+            "tp": 81
+          }
+        }
+      },
+      {
+        "arches": [
+          "convnext_small",
+          "densenet201"
+        ],
+        "weights": [
+          0.6,
+          0.4
+        ],
+        "threshold": 0.71,
+        "temperature": 0.861,
+        "val_score": 0.9793,
+        "val_metrics": {
+          "accuracy": 0.9675,
+          "precision": 0.988,
+          "recall": 0.9535,
+          "sensitivity": 0.9535,
+          "specificity": 0.9853,
+          "balanced_accuracy": 0.9694,
+          "f1_score": 0.9704,
+          "macro_f1": 0.9672,
+          "roc_auc": 0.9915,
+          "pr_auc": 0.993,
+          "confusion_matrix": {
+            "tn": 67,
+            "fp": 1,
+            "fn": 4,
+            "tp": 82
+          }
+        }
+      },
+      {
+        "arches": [
+          "convnext_small",
+          "densenet201"
+        ],
+        "weights": [
+          0.7,
+          0.3
+        ],
+        "threshold": 0.75,
+        "temperature": 0.8767,
+        "val_score": 0.9762,
+        "val_metrics": {
+          "accuracy": 0.961,
+          "precision": 0.9878,
+          "recall": 0.9419,
+          "sensitivity": 0.9419,
+          "specificity": 0.9853,
+          "balanced_accuracy": 0.9636,
+          "f1_score": 0.9643,
+          "macro_f1": 0.9607,
+          "roc_auc": 0.9916,
+          "pr_auc": 0.9932,
+          "confusion_matrix": {
+            "tn": 67,
+            "fp": 1,
+            "fn": 5,
+            "tp": 81
+          }
+        }
+      },
+      {
+        "arches": [
+          "oral_hybrid",
+          "densenet201"
+        ],
+        "weights": [
+          0.5,
+          0.5
+        ],
+        "threshold": 0.75,
+        "temperature": 0.9125,
+        "val_score": 0.9773,
+        "val_metrics": {
+          "accuracy": 0.961,
+          "precision": 0.9878,
+          "recall": 0.9419,
+          "sensitivity": 0.9419,
+          "specificity": 0.9853,
+          "balanced_accuracy": 0.9636,
+          "f1_score": 0.9643,
+          "macro_f1": 0.9607,
+          "roc_auc": 0.994,
+          "pr_auc": 0.9955,
+          "confusion_matrix": {
+            "tn": 67,
+            "fp": 1,
+            "fn": 5,
+            "tp": 81
+          }
+        }
+      },
+      {
+        "arches": [
+          "oral_hybrid",
+          "densenet201"
+        ],
+        "weights": [
+          0.6,
+          0.4
+        ],
+        "threshold": 0.5,
+        "temperature": 0.941,
+        "val_score": 0.9774,
+        "val_metrics": {
+          "accuracy": 0.961,
+          "precision": 0.9762,
+          "recall": 0.9535,
+          "sensitivity": 0.9535,
+          "specificity": 0.9706,
+          "balanced_accuracy": 0.962,
+          "f1_score": 0.9647,
+          "macro_f1": 0.9606,
+          "roc_auc": 0.9942,
+          "pr_auc": 0.9957,
+          "confusion_matrix": {
+            "tn": 66,
+            "fp": 2,
+            "fn": 4,
+            "tp": 82
+          }
+        }
+      },
+      {
+        "arches": [
+          "oral_hybrid",
+          "densenet201"
+        ],
+        "weights": [
+          0.7,
+          0.3
+        ],
+        "threshold": 0.5,
+        "temperature": 1.0,
+        "val_score": 0.9777,
+        "val_metrics": {
+          "accuracy": 0.961,
+          "precision": 0.9762,
+          "recall": 0.9535,
+          "sensitivity": 0.9535,
+          "specificity": 0.9706,
+          "balanced_accuracy": 0.962,
+          "f1_score": 0.9647,
+          "macro_f1": 0.9606,
+          "roc_auc": 0.9947,
+          "pr_auc": 0.9961,
+          "confusion_matrix": {
+            "tn": 66,
+            "fp": 2,
+            "fn": 4,
+            "tp": 82
+          }
+        }
+      },
+      {
+        "arches": [
+          "tf_efficientnetv2_s",
+          "convnext_small",
+          "oral_hybrid"
+        ],
+        "weights": [
+          0.34,
+          0.33,
+          0.33
+        ],
+        "threshold": 0.39,
+        "temperature": 0.7873,
+        "val_score": 0.9808,
+        "val_metrics": {
+          "accuracy": 0.9675,
+          "precision": 0.9765,
+          "recall": 0.9651,
+          "sensitivity": 0.9651,
+          "specificity": 0.9706,
+          "balanced_accuracy": 0.9679,
+          "f1_score": 0.9708,
+          "macro_f1": 0.9671,
+          "roc_auc": 0.9944,
+          "pr_auc": 0.9958,
+          "confusion_matrix": {
+            "tn": 66,
+            "fp": 2,
+            "fn": 3,
+            "tp": 83
+          }
+        }
+      },
+      {
+        "arches": [
+          "tf_efficientnetv2_s",
+          "convnext_small",
+          "oral_hybrid"
+        ],
+        "weights": [
+          0.5,
+          0.3,
+          0.2
+        ],
+        "threshold": 0.32,
+        "temperature": 0.7241,
+        "val_score": 0.9839,
+        "val_metrics": {
+          "accuracy": 0.974,
+          "precision": 0.9767,
+          "recall": 0.9767,
+          "sensitivity": 0.9767,
+          "specificity": 0.9706,
+          "balanced_accuracy": 0.9737,
+          "f1_score": 0.9767,
+          "macro_f1": 0.9737,
+          "roc_auc": 0.994,
+          "pr_auc": 0.9955,
+          "confusion_matrix": {
+            "tn": 66,
+            "fp": 2,
+            "fn": 2,
+            "tp": 84
+          }
+        }
+      },
+      {
+        "arches": [
+          "tf_efficientnetv2_s",
+          "convnext_small",
+          "oral_hybrid"
+        ],
+        "weights": [
+          0.4,
+          0.4,
+          0.2
+        ],
+        "threshold": 0.39,
+        "temperature": 0.7477,
+        "val_score": 0.9805,
+        "val_metrics": {
+          "accuracy": 0.9675,
+          "precision": 0.9765,
+          "recall": 0.9651,
+          "sensitivity": 0.9651,
+          "specificity": 0.9706,
+          "balanced_accuracy": 0.9679,
+          "f1_score": 0.9708,
+          "macro_f1": 0.9671,
+          "roc_auc": 0.9938,
+          "pr_auc": 0.9953,
+          "confusion_matrix": {
+            "tn": 66,
+            "fp": 2,
+            "fn": 3,
+            "tp": 83
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,98 @@
+[
+  {
+    "epoch": 1,
+    "train_loss": 0.5383,
+    "train_acc": 0.7465,
+    "val_loss": 0.4471,
+    "val_acc": 0.8312,
+    "val_macro_f1": 0.8176,
+    "val_sensitivity": 0.9884,
+    "val_specificity": 0.6324,
+    "val_roc_auc": 0.9716,
+    "val_score": 0.8946
+  },
+  {
+    "epoch": 2,
+    "train_loss": 0.4159,
+    "train_acc": 0.8398,
+    "val_loss": 0.528,
+    "val_acc": 0.8247,
+    "val_macro_f1": 0.8246,
+    "val_sensitivity": 0.7209,
+    "val_specificity": 0.9559,
+    "val_roc_auc": 0.9641,
+    "val_score": 0.8943
+  },
+  {
+    "epoch": 3,
+    "train_loss": 0.3659,
+    "train_acc": 0.8788,
+    "val_loss": 0.2589,
+    "val_acc": 0.9416,
+    "val_macro_f1": 0.9402,
+    "val_sensitivity": 0.9767,
+    "val_specificity": 0.8971,
+    "val_roc_auc": 0.9839,
+    "val_score": 0.9621
+  },
+  {
+    "epoch": 4,
+    "train_loss": 0.2734,
+    "train_acc": 0.922,
+    "val_loss": 0.2407,
+    "val_acc": 0.9221,
+    "val_macro_f1": 0.9205,
+    "val_sensitivity": 0.9535,
+    "val_specificity": 0.8824,
+    "val_roc_auc": 0.9903,
+    "val_score": 0.9554
+  },
+  {
+    "epoch": 5,
+    "train_loss": 0.2254,
+    "train_acc": 0.9499,
+    "val_loss": 0.3461,
+    "val_acc": 0.8961,
+    "val_macro_f1": 0.896,
+    "val_sensitivity": 0.8256,
+    "val_specificity": 0.9853,
+    "val_roc_auc": 0.9861,
+    "val_score": 0.941
+  },
+  {
+    "epoch": 6,
+    "train_loss": 0.25,
+    "train_acc": 0.9457,
+    "val_loss": 0.2658,
+    "val_acc": 0.9221,
+    "val_macro_f1": 0.9198,
+    "val_sensitivity": 0.9767,
+    "val_specificity": 0.8529,
+    "val_roc_auc": 0.9867,
+    "val_score": 0.9532
+  },
+  {
+    "epoch": 7,
+    "train_loss": 0.199,
+    "train_acc": 0.9638,
+    "val_loss": 0.3041,
+    "val_acc": 0.9286,
+    "val_macro_f1": 0.9269,
+    "val_sensitivity": 0.9651,
+    "val_specificity": 0.8824,
+    "val_roc_auc": 0.975,
+    "val_score": 0.9509
+  },
+  {
+    "epoch": 8,
+    "train_loss": 0.1751,
+    "train_acc": 0.9694,
+    "val_loss": 0.3024,
+    "val_acc": 0.9416,
+    "val_macro_f1": 0.9408,
+    "val_sensitivity": 0.9419,
+    "val_specificity": 0.9412,
+    "val_roc_auc": 0.9726,
+    "val_score": 0.9567
+  }
+]
