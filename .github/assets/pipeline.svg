@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280" role="img" aria-label="OralOncoAI animated inference pipeline">
+  <defs>
+    <pattern id="pipeGrid" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="0.9" fill="#ffffff" fill-opacity="0.035" />
+    </pattern>
+    <linearGradient id="guardScan" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#14b8a6" stop-opacity="0" />
+      <stop offset="50%" stop-color="#2dd4bf" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#14b8a6" stop-opacity="0" />
+    </linearGradient>
+    <clipPath id="pipeClip">
+      <rect x="8" y="6" width="1184" height="268" rx="14" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#pipeClip)">
+    <rect x="8" y="6" width="1184" height="268" rx="14" fill="#0c0c0f" />
+    <rect x="8" y="6" width="1184" height="268" fill="url(#pipeGrid)" />
+  </g>
+  <rect x="8" y="6" width="1184" height="268" rx="14" fill="none" stroke="#27272a" stroke-width="1.2" />
+
+  
+  <g fill="none" stroke="#3f3f46" stroke-width="1.8" stroke-dasharray="6 5">
+    <path d="M 188 140 L 232 140">
+      <animate attributeName="stroke-dashoffset" values="22;0" dur="1.4s" repeatCount="indefinite" />
+    </path>
+    <path d="M 426 118 C 464 118, 464 74, 502 74">
+      <animate attributeName="stroke-dashoffset" values="22;0" dur="1.4s" repeatCount="indefinite" />
+    </path>
+    <path d="M 426 162 C 464 162, 464 206, 502 206">
+      <animate attributeName="stroke-dashoffset" values="22;0" dur="1.4s" repeatCount="indefinite" />
+    </path>
+    <path d="M 734 74 C 772 74, 772 118, 810 118">
+      <animate attributeName="stroke-dashoffset" values="22;0" dur="1.4s" repeatCount="indefinite" />
+    </path>
+    <path d="M 734 206 C 772 206, 772 162, 810 162">
+      <animate attributeName="stroke-dashoffset" values="22;0" dur="1.4s" repeatCount="indefinite" />
+    </path>
+    <path d="M 992 140 L 1034 140">
+      <animate attributeName="stroke-dashoffset" values="22;0" dur="1.4s" repeatCount="indefinite" />
+    </path>
+  </g>
+
+  
+  <circle r="3.6" fill="#2dd4bf">
+    <animateMotion dur="1.3s" repeatCount="indefinite" path="M 188 140 L 232 140" />
+  </circle>
+  <circle r="3.6" fill="#38bdf8">
+    <animateMotion dur="1.8s" begin="0.3s" repeatCount="indefinite" path="M 426 118 C 464 118, 464 74, 502 74" />
+  </circle>
+  <circle r="3.6" fill="#2dd4bf">
+    <animateMotion dur="1.8s" begin="0.9s" repeatCount="indefinite" path="M 426 162 C 464 162, 464 206, 502 206" />
+  </circle>
+  <circle r="3.6" fill="#38bdf8">
+    <animateMotion dur="1.8s" begin="0.6s" repeatCount="indefinite" path="M 734 74 C 772 74, 772 118, 810 118" />
+  </circle>
+  <circle r="3.6" fill="#2dd4bf">
+    <animateMotion dur="1.8s" begin="1.2s" repeatCount="indefinite" path="M 734 206 C 772 206, 772 162, 810 162" />
+  </circle>
+  <circle r="3.6" fill="#e4e4e7">
+    <animateMotion dur="1.2s" begin="0.4s" repeatCount="indefinite" path="M 992 140 L 1034 140" />
+  </circle>
+
+  
+  <g>
+    <rect x="32" y="88" width="156" height="104" rx="10" fill="#141418" stroke="#27272a" stroke-width="1.2" />
+    <circle cx="172" cy="103" r="3" fill="#a1a1aa">
+      <animate attributeName="opacity" values="0.25;1;0.25" dur="2.5s" begin="0s" repeatCount="indefinite" />
+    </circle>
+    <rect x="98" y="102" width="24" height="18" rx="3" fill="none" stroke="#d4d4d8" stroke-width="1.4" />
+    <circle cx="105" cy="108" r="2" fill="#2dd4bf" />
+    <path d="M 101 117 L 108 111 L 113 115 L 119 109" fill="none" stroke="#d4d4d8" stroke-width="1.2" />
+    <text x="110" y="140" text-anchor="middle" fill="#f4f4f5" font-family="Inter, &#39;Segoe UI&#39;, system-ui, sans-serif" font-size="11.5" font-weight="700" letter-spacing="1.2">INPUT IMAGE</text>
+    <text x="110" y="159" text-anchor="middle" fill="#a1a1aa" font-family="Inter, &#39;Segoe UI&#39;, system-ui, sans-serif" font-size="10.5">Intraoral Photo</text>
+    <text x="110" y="175" text-anchor="middle" fill="#71717a" font-family="Inter, &#39;Segoe UI&#39;, system-ui, sans-serif" font-size="10">or H&amp;E Biopsy Slide</text>
+  </g>
+
+  
+  <g>
+    <rect x="232" y="76" width="194" height="128" rx="10" fill="#141418" stroke="#0d9488" stroke-width="1.2" />
+    <rect x="252" y="88" width="154" height="2" rx="1" fill="#27272a" />
+    <rect x="252" y="88" width="54" height="2" rx="1" fill="url(#guardScan)">
+      <animate attributeName="x" values="252;352;252" dur="2.6s" repeatCount="indefinite" />
+    </rect>
+    <circle cx="410" cy="104" r="3" fill="#2dd4bf">
+      <animate attributeName="opacity" values="0.25;1;0.25" dur="2.5s" begin="0.5s" repeatCount="indefinite" />
+    </circle>
+    <text x="329" y="114" text-anchor="middle" fill="#f4f4f5" font-family="Inter, &#39;Segoe UI&#39;, system-ui, sans-serif" font-size="11.5" font-weight="700" letter-spacing="1">OOD &amp; QUALITY GUARD</text>
+    <text x="329" y="135" text-anchor="middle" fill="#a1a1aa" font-family="Inter, &#39;Segoe UI&#39;, system-ui, sans-serif" font-size="10.5">Blur · Glare · Resolution</text>
+    <text x="329" y="152" text-anchor="middle" fill="#71717a" font-family="Inter, &#39;Segoe UI&#39;, system-ui, sans-serif" font-size="10">Cosine Similarity Check</text>
+    <rect x="262" y="168" width="134" height="22" rx="5" fill="#0d9488" fill-opacity="0.16" stroke="#14b8a6" stroke-width="0.9" />
+    <text x="329" y="182.5" text-anchor="middle" fill="#2dd4bf" font-family="Inter, &#39;Segoe UI&#39;, system-ui, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.9">97.00% OOD REJECT</text>
+  </g>
+
+  
+  <g>
+    <rect x="502" y="26" width="232" height="96" rx="10" fill="#141418" stroke="#27272a" stroke-width="1.2" />
+    <rect x="502" y="26" width="5" height="96" rx="2.5" fill="#0284c7" />
+    <circle cx="718" cy="42" r="3" fill="#38bdf8">
+      <animate attributeName="opacity" values="0.25;1;0.25" dur="2.5s" begin="1s" repeatCount="indefinite" />
+    </circle>
+    <text x="524" y="51" fill="#38bdf8" font-family="Inter, &#39;Segoe UI&#39;, system-ui, sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.2">STAGE 1 · CLINICAL</text>
+    <text x="524" y="76" fill="#f4f4f5" font-family="Inter, &#39;Segoe UI&#39;, system-ui, sans-serif" font-size="13.5" font-weight="700">EfficientNetV2-S</text>
+    <text x="524" y="96" fill="#a1a1aa" font-family="Inter, &#39;Segoe UI&#39;, system-ui, sans-serif" font-size="10">300px · 2-View TTA · 93.55% Acc</text>
+    <text x="524" y="111" fill="#71717a" font-family="Inter, &#39;Segoe UI&#39;, system-ui, sans-serif" font-size="9.5">95.65% Spec  ·  0.9850 ROC-AUC</text>
+  </g>
+
+  
+  <g>
+    <rect x="502" y="158" width="232" height="96" rx="10" fill="#141418" stroke="#27272a" stroke-width="1.2" />
+    <rect x="502" y="158" width="5" height="96" rx="2.5" fill="#14b8a6" />
+    <circle cx="718" cy="174" r="3" fill="#2dd4bf">
+      <animate attributeName="opacity" values="0.25;1;0.25" dur="2.5s" begin="1.2s" repeatCount="indefinite" />
+    </circle>
+    <text x="524" y="183" fill="#2dd4bf" font-family="Inter, &#39;Segoe UI&#39;, system-ui, sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.2">STAGE 2 · BIOPSY</text>
+    <text x="524" y="208" fill="#f4f4f5" font-family="Inter, &#39;Segoe UI&#39;, system-ui, sans-serif" font-size="13.5" font-weight="700">DenseNet-201</text>
+    <text x="524" y="228" fill="#a1a1aa" font-family="Inter, &#39;Segoe UI&#39;, system-ui, sans-serif" font-size="10">224+288px · H&amp;E · 92.06% Acc</text>
+    <text x="524" y="243" fill="#71717a" font-family="Inter, &#39;Segoe UI&#39;, system-ui, sans-serif" font-size="9.5">93.68% OSCC Recall  ·  0.9938 PR-AUC</text>
+  </g>
+
+  
+  <g>
+    <rect x="810" y="76" width="182" height="128" rx="10" fill="#141418" stroke="#27272a" stroke-width="1.2" />
+    <circle cx="976" cy="92" r="3" fill="#e4e4e7">
+      <animate attributeName="opacity" values="0.25;1;0.25" dur="2.5s" begin="1.6s" repeatCount="indefinite" />
+    </circle>
+    <text x="901" y="112" text-anchor="middle" fill="#f4f4f5" font-family="Inter, &#39;Segoe UI&#39;, system-ui, sans-serif" font-size="11.5" font-weight="700" letter-spacing="1">EXPLAIN &amp; RISK</text>
+    <text x="901" y="135" text-anchor="middle" fill="#a1a1aa" font-family="Inter, &#39;Segoe UI&#39;, system-ui, sans-serif" font-size="10.5">Grad-CAM++ Overlays</text>
+    <text x="901" y="152" text-anchor="middle" fill="#71717a" font-family="Inter, &#39;Segoe UI&#39;, system-ui, sans-serif" font-size="10">7-Factor Risk Index</text>
+    <rect x="835" y="168" width="132" height="22" rx="5" fill="#27272a" stroke="#3f3f46" stroke-width="0.9" />
+    <text x="901" y="182.5" text-anchor="middle" fill="#e4e4e7" font-family="Inter, &#39;Segoe UI&#39;, system-ui, sans-serif" font-size="9.2" font-weight="700" letter-spacing="0.8">RULE-BASED ENGINE</text>
+  </g>
+
+  
+  <g>
+    <rect x="1034" y="88" width="134" height="104" rx="10" fill="#141418" stroke="#27272a" stroke-width="1.2" />
+    <circle cx="1152" cy="103" r="3" fill="#14b8a6">
+      <animate attributeName="opacity" values="0.25;1;0.25" dur="2.5s" begin="2s" repeatCount="indefinite" />
+    </circle>
+    <path d="M 1091 102 L 1111 102 L 1111 120 L 1091 120 Z" fill="none" stroke="#d4d4d8" stroke-width="1.3" />
+    <line x1="1095" y1="108" x2="1107" y2="108" stroke="#2dd4bf" stroke-width="1.2" />
+    <line x1="1095" y1="113" x2="1105" y2="113" stroke="#71717a" stroke-width="1.2" />
+    <text x="1101" y="140" text-anchor="middle" fill="#f4f4f5" font-family="Inter, &#39;Segoe UI&#39;, system-ui, sans-serif" font-size="11.5" font-weight="700" letter-spacing="1.2">OUTPUT</text>
+    <text x="1101" y="159" text-anchor="middle" fill="#a1a1aa" font-family="Inter, &#39;Segoe UI&#39;, system-ui, sans-serif" font-size="10">FastAPI JSON</text>
+    <text x="1101" y="174" text-anchor="middle" fill="#71717a" font-family="Inter, &#39;Segoe UI&#39;, system-ui, sans-serif" font-size="9.5">A4 Report · DB</text>
+  </g>
+</svg>

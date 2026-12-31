@@ -6,16 +6,8 @@
   </a>
 </p>
 
-<h1 align="center">OralOncoAI</h1>
-
 <p align="center">
-  <a href="https://github.com/Premhari-7/OralOncoAI">
-    <img src="https://readme-typing-svg.demolab.com?font=Inter&weight=500&size=17&duration=3200&pause=1100&color=71717A&center=true&vCenter=true&width=760&lines=Two-Stage+Oral+Cancer+Screening+%26+Biopsy+Confirmation;EfficientNetV2-S+(Stage+1)+%7C+DenseNet-201+(Stage+2);Grad-CAM%2B%2B+Explainability+%26+OOD+Feature+Gatekeeper;7-Factor+Independent+Epidemiological+Risk+Engine" alt="OralOncoAI pipeline animation" />
-  </a>
-</p>
-
-<p align="center">
-  Two-stage oral cancer clinical photo screening and histopathology biopsy confirmation platform with visual explainability and an independent epidemiological risk engine.
+  <img src=".github/assets/hero-title.svg" width="100%" alt="OralOncoAI animated header banner" />
 </p>
 
 <p align="center">
@@ -43,7 +35,7 @@
 </p>
 
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=rect&color=0:09090b,50:0d9488,100:09090b&height=3" width="100%" alt="" />
+  <img src=".github/assets/divider-pulse.svg" width="100%" alt="" />
 </p>
 
 ## Overview
@@ -56,7 +48,34 @@ OralOncoAI separates intraoral screening from microscopic biopsy confirmation in
 - **Explainability & Independent Clinical Risk Engine:** Generates `Grad-CAM++` saliency overlays and computes a separate rule-based 7-factor Epidemiological Risk Index (`age`, `gender`, `tobacco_use`, `betel_quid`, `smoking`, `alcohol`, `lesion_duration_months`) outside PyTorch weights to avoid synthetic metadata leakage.
 - **API & Persistence:** FastAPI (`backend/main.py`) exposes `/health`, `/api/health`, `/api/predict`, `/api/records`, `/api/patients/registry-info`, `/api/patient/{patient_id}`, and `/api/benchmarks`, storing records in MongoDB with automatic fallback to local JSON persistence.
 
-### Technology Stack
+## Inference Pipeline
+
+<p align="center">
+  <img src=".github/assets/pipeline.svg" width="100%" alt="OralOncoAI animated inference pipeline" />
+</p>
+
+## Model Evaluation & Dataset Summary
+
+### Test-Set Benchmarks
+
+| Stage | Backbone & Inference Config | Test Accuracy | Primary Safety Metric | Ranking / Reliability |
+| :--- | :--- | :---: | :---: | :---: |
+| **Stage 1 (Clinical)** | `tf_efficientnetv2_s` @ `300px` (2-view TTA, `T=0.6691`, `thr=0.5`) | **93.55%** (`+3.23 pp` vs `90.32%`, 95% CI: `89.68%–97.42%`, `n=155`) | **95.65% Specificity** (`+8.69 pp`, FP `9 -> 3`) | `0.9850` ROC-AUC · `0.9890` PR-AUC |
+| **Stage 2 (Biopsy)** | `densenet201 + densenet201` `224+288` (single view, `T=0.6632`, `thr=0.64`) | **92.06%** (`+0.79 pp` vs `91.27%`, Clean-Label Acc: `96.03%`, `n=126`) | **93.68% OSCC Recall** (`89/95` detected) | `0.9938` PR-AUC · `97.00%` OOD Rejection |
+
+### Dataset Split Breakdown
+
+| Dataset | Train | Validation | Test | Total | Split Ratio |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **Stage 1 (Clinical Mouth Photos)** | `718` | `154` | `155` | **`1,027`** | `69.91% / 15.00% / 15.09%` |
+| **Stage 2 (Histopathology Biopsy)** | `4,946` (`2,511` cancerous + `2,435` non-cancerous) | `120` | `126` (`95` OSCC + `31` non-OSCC) | **`5,192`** | `95.26% / 2.31% / 2.43%` |
+| **Combined Total** | **`5,664`** | **`274`** | **`281`** | **`6,219`** | — |
+
+<p align="center">
+  <img src=".github/assets/divider-pulse.svg" width="100%" alt="" />
+</p>
+
+## Technology Stack
 
 | Layer | Technologies |
 | :--- | :--- |
@@ -71,6 +90,10 @@ OralOncoAI separates intraoral screening from microscopic biopsy confirmation in
 - **Theme & Typography:** Neutral charcoal/black Dark Theme paired with crisp Light Mode (`Inter` for UI/metrics and `Cormorant Garamond` for display headings), toggled via a smooth slider control while locking A4 clinical referral printouts (`@media print`) to high-contrast dark ink on white paper.
 - **Navbar & Interactive Glass UI:** Sticky dusty-black header bar with scroll-direction auto-hide/reveal, responsive hamburger menu below `1280px`, SVG/canvas icons via `lucide-react` and `@hugeicons/react`, and WebGL2/motion React Bits primitives (`GlassSurface`, `GlassGroup`, `GlassLens`, `MetallicPaint`, `LiquidPageSweep`, `SlideCommit`, `FoldSend`, `HoldButton`, `SwipeToast`).
 - **Clinical Workflow Safeguards:** Enforces unique normalized Patient IDs with sequential ID suggestions, longitudinal Stage 1 + Stage 2 referral report views with 12-hour `AM/PM` timestamps, Recharts visual comparisons, and hidden scrollbars with full wheel, trackpad, touch, and keyboard scrolling.
+
+<p align="center">
+  <img src=".github/assets/divider-pulse.svg" width="100%" alt="" />
+</p>
 
 ## Model Weights & Datasets
 
@@ -147,6 +170,10 @@ OralOncoAI/
 
 Custom locations can be configured with `MODELS_DIR`, `STAGE1_MODEL_PATH`, `STAGE2_MODEL_PATH`, `OOD_CENTROIDS_PATH`, and `RESULTS_DIR` as documented in `.env.example`. Precomputed local evaluation JSON snapshots remain in `ml_engine/results/`.
 
+<p align="center">
+  <img src=".github/assets/divider-pulse.svg" width="100%" alt="" />
+</p>
+
 ## Local Setup
 
 Create a local environment file from `.env.example` before running services manually:
@@ -201,5 +228,5 @@ Container and cluster definitions are organized into separate directories at the
 **Disclaimer:** OralOncoAI is an academic research and clinical decision-support prototype. Visual predictions, OOD scores, and epidemiological risk points are assistive indicators only and must not replace clinical examination, histopathological biopsy confirmation by a qualified pathologist, or certified diagnostic medical devices.
 
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:09090b,50:18181b,100:0d9488&height=96&section=footer&animation=fadeIn" width="100%" alt="" />
+  <img src=".github/assets/footer-grid.svg" width="100%" alt="OralOncoAI footer" />
 </p>
